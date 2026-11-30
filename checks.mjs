@@ -99,7 +99,7 @@ const html = read('index.html');
 check('nessuno script iframe-api/v1', !html.includes('iframe-api/v1'));
 check('nessun onSpotifyIframeApiReady', !html.includes('onSpotifyIframeApiReady'));
 check('dialog + overlay + flyer presenti', html.includes('id="player-panel"') && html.includes('id="panel-overlay"') && html.includes('id="flyer"'));
-check('suffisso versione ?v=6 coerente', (html.match(/\?v=6"/g) || []).length >= 3);
+check('suffisso versione ?v=7 coerente', (html.match(/\?v=7"/g) || []).length >= 3);
 check('canvas delle linee di fondo presente', /<canvas class="bg-wave" aria-hidden="true"><\/canvas>/.test(html));
 check('hero: min-height vh + svh con fallback (CSS)', /min-height:\s*calc\(100vh - var\(--header-h\)\)/.test(read('styles.css')) && /min-height:\s*calc\(100svh - var\(--header-h\)\)/.test(read('styles.css')));
 check('hero: CTA «Esplora i brani» → #lavori', html.includes('Esplora i brani') && /href="#lavori"/.test(html));
@@ -136,7 +136,11 @@ check('3 colonne a TUTTE le altezze (nessuna 2/1 colonna in media query)', /max-
 check('nessuna repeat(4', !/repeat\(4/.test(css));
 check('scheda quadrata (aspect-ratio) + contain', /\.track-card\s*\{[^}]*aspect-ratio:\s*1/.test(css) && /\.track-cover img\s*\{[^}]*object-fit:\s*contain/s.test(css));
 check('flyer: backface-visibility + preserve-3d', css.includes('backface-visibility') && css.includes('preserve-3d'));
-check('iframe 352px desktop / 152px stretto', /\.embed-wrap\s*\{[^}]*height:\s*352px/s.test(css) && /max-width:\s*559px[\s\S]*?\.embed-wrap\s*\{[^}]*height:\s*152px/s.test(css));
+check('flyer: il player riempie tutta la finestra (senza altezze fisse)', /\.embed-wrap\s*\{[^}]*flex:\s*1 1 auto[^}]*height:\s*100%/s.test(css) && !/\.embed-wrap\s*\{[^}]*height:\s*352px/s.test(css));
+check('retro flyer: solo player visibile (testi nascosti)', /\.flyer-back \.back-title,[\s\S]*?display:\s*none/s.test(css));
+check('playlist mobile: tutta larghezza e più alta', /max-width:\s*559px[\s\S]*?\.spotify-embed\s*\{[^}]*max-width:\s*none[\s\S]*?\.spotify-embed iframe\s*\{[^}]*min-height:\s*380px/s.test(css));
+check('scheda: retro solo player, nessuna meta', appSrc.includes('back.append(preview)') && !appSrc.includes('track-back-meta'));
+check('flyer: rettangolo orizzontale leggibile', /Math\.max\(240, Math\.round\(width \* 0\.62\)\)/.test(appSrc));
 check('[hidden] !important presente', /hidden\]\s*\{\s*display:\s*none\s*!important/s.test(css));
 check('durate/easing come variabili', css.includes('--dur-flip') && css.includes('--dur-fast') && css.includes('--dur-med'));
 check('reveal gated su html.js-anim', css.includes('html.js-anim .reveal'));
@@ -489,14 +493,13 @@ for (const li of cards) {
   const front = li.querySelector('.track-front');
   const back = li.querySelector('.track-back');
   const cover = li.querySelector('.track-cover');
-  const meta = li.querySelector('.track-back-meta');
   const preview = li.querySelector('.track-preview');
-  if (!glow || !flipper || !front || !back || !cover || !meta || !preview) {
+  if (!glow || !flipper || !front || !back || !cover || !preview) {
     glowOk = false;
     break;
   }
 }
-check('ogni scheda ha glow + flipper(front/cover, back/meta+preview) (struttura 3D)', glowOk);
+check('ogni scheda ha glow + flipper(front/cover, back solo player) (struttura 3D)', glowOk);
 
 
 const dialog = doc.querySelector('#player-panel');
@@ -563,6 +566,30 @@ const close = () => closeBtn.click();
   btn.dispatchEvent({ type: 'blur' });
   check('blur: preview rimossa', preview.children.filter((c) => c.tagName === 'IFRAME').length === 0);
 }
+/* --- Una sola animazione/preview alla volta, anche fra schede diverse --- */
+{
+  const a = cardById.get(tracks[0].id);
+  const b = cardById.get(tracks[1].id);
+  const pa = a.querySelector('.track-preview');
+  const pb = b.querySelector('.track-preview');
+  win.matchMedia = () => ({ matches: true, addEventListener: () => {} });
+  a.querySelector('.track-card').dispatchEvent({ type: 'pointerenter' });
+  await new Promise((r) => setTimeout(r, 250));
+  b.querySelector('.track-card').dispatchEvent({ type: 'pointerenter' });
+  await new Promise((r) => setTimeout(r, 250));
+  const iframes = (p) => p.children.filter((c) => c.tagName === 'IFRAME').length;
+  check('una sola preview attiva: hover su nuova scheda chiude la precedente', iframes(pa) === 0 && iframes(pb) === 1, `a=${iframes(pa)} b=${iframes(pb)}`);
+  b.querySelector('.track-card').dispatchEvent({ type: 'pointerleave' });
+  check('uscita: nessuna preview residua', iframes(pa) === 0 && iframes(pb) === 0);
+
+  // passaggio più rapido del ritardo di 120ms: il timer in sospeso va annullato
+  a.querySelector('.track-card').dispatchEvent({ type: 'pointerenter' });
+  b.querySelector('.track-card').dispatchEvent({ type: 'pointerenter' });
+  await new Promise((r) => setTimeout(r, 250));
+  check('passaggio rapido: annullato anche il timer in sospeso', iframes(pa) === 0 && iframes(pb) === 1, `a=${iframes(pa)} b=${iframes(pb)}`);
+  b.querySelector('.track-card').dispatchEvent({ type: 'pointerleave' });
+}
+
 /* --- 15 selezioni: iframe, info, stato, focus, spazio riservato --- */
 for (const t of tracks) {
   if (dialog.open) {

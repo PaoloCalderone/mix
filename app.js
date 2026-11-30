@@ -57,6 +57,16 @@
   const worksError = $('#works-error');
   const tracks = new Map(); // id -> track
 
+  /* Una sola animazione/preview di player alla volta: quando una scheda ne
+     crea una, chiude quella aperta su un'altra scheda. */
+  let activePreviewCleanup = null;
+  function clearActivePreview() {
+    if (!activePreviewCleanup) return;
+    const cleanup = activePreviewCleanup;
+    activePreviewCleanup = null;
+    cleanup();
+  }
+
   async function loadCatalog() {
     try {
       const data = window.PAOLO_CATALOG;
@@ -135,27 +145,14 @@
     front.setAttribute('aria-hidden', 'true');
     front.append(makeCover(track));
 
-    // retro: meta (titolo + artista) + preview del player per la riproduzione
+    // retro: solo il player Spotify, a tutta la dimensione della scheda
     const back = document.createElement('span');
     back.className = 'track-face track-back';
     back.setAttribute('aria-hidden', 'true');
 
-    const meta = document.createElement('span');
-    meta.className = 'track-back-meta';
-    const title = document.createElement('span');
-    title.className = 'track-title';
-    title.textContent = track.title;
-    const artist = document.createElement('span');
-    artist.className = 'track-artist';
-    artist.textContent = track.artist;
-    meta.append(title, artist);
-
-    // preview del player Spotify: creata solo al passaggio del puntatore
-    // (o al focus), rimossa alla soglia — non spuntiamo 15 iframe di fila.
     const preview = document.createElement('span');
     preview.className = 'track-preview';
-
-    back.append(meta, preview);
+    back.append(preview);
 
     flipper.append(front, back);
     btn.append(flipper);
@@ -189,6 +186,8 @@
 
     const createPreview = () => {
       if (previewIframe || !previewAllowed()) return;
+      clearActivePreview(); // chiude l'eventuale preview (o timer) di un'altra scheda
+      activePreviewCleanup = removePreview; // anche se il timer è ancora in sospeso
       previewTimer = setTimeout(() => {
         if (previewIframe) return;
         if (!previewAllowed()) return;
@@ -202,6 +201,7 @@
         f.style.transformOrigin = 'top left';
         preview.append(f);
         previewIframe = f;
+        activePreviewCleanup = removePreview;
         fitPreview();
         try {
           if ('ResizeObserver' in window) {
@@ -217,6 +217,7 @@
     };
 
     const removePreview = () => {
+      if (activePreviewCleanup === removePreview) activePreviewCleanup = null;
       if (previewTimer) {
         clearTimeout(previewTimer);
         previewTimer = null;
@@ -397,14 +398,16 @@
   function computeFinalRect() {
     const vw = window.innerWidth;
     const vh = window.innerHeight;
-    // margini minimi 8px: a 320px con padding 12px restano 280px utili all'iframe
     const margin = Math.max(8, Math.round(vw * 0.025));
-    const side = Math.max(240, Math.min(680, vw - margin * 2, vh - margin * 2));
+    // Rettangolo orizzontale: il player occupa tutta la finestra del flyer e
+    // resta leggibile (≥ 304×240 sui telefoni, 760×~470 su desktop).
+    const width = Math.max(0, Math.min(760, vw - margin * 2));
+    const height = Math.max(0, Math.min(520, vh - margin * 2, Math.max(240, Math.round(width * 0.62))));
     return {
-      left: (vw - side) / 2,
-      top: (vh - side) / 2,
-      width: side,
-      height: side,
+      left: (vw - width) / 2,
+      top: (vh - height) / 2,
+      width,
+      height,
     };
   }
 
@@ -497,8 +500,8 @@
     if (state === 'open') {
       finishClose(true); // pulizia sincrona, poi nuova selezione
     }
-    // il player del flyer è parte di una nuova selezione: la preview nel back sparisce
-    if (trigger && typeof trigger._cleanupPreview === 'function') trigger._cleanupPreview();
+    // il flyer è sempre l'unica animazione attiva: nessuna preview di alcuna scheda
+    clearActivePreview();
 
     const token = ++opToken;
     activeTrack = track;

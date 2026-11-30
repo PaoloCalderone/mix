@@ -2,16 +2,22 @@
 
 ## Stato attuale (30 novembre 2026)
 
+- Flyer: retro con **solo il player Spotify** a tutta la finestra rettangolare
+  (senza titolo/artista/credito/stato/link; resta un piccolo pulsante Chiudi),
+  rettangolo orizzontale calcolato per restare leggibile; preview delle card senza
+  meta e **una sola animazione alla volta** (nuova preview chiude la precedente,
+  il click chiude tutte). Playlist mobile a tutta larghezza e almeno 380px alta.
+  Suffisso `?v=7`. Il blu di Spotify non è personalizzabile (iframe cross-origin).
 - Sfondo e tipografia allineati a `home/`: `--bg: #0a0a09`, `--bg-alt: #121211`,
   `--text: #efece3`; font locali Archivo / Instrument Serif / IBM Plex Mono in
-  `assets/fonts/`, con preload in `index.html` e suffisso `?v=6`.
+  `assets/fonts/`, con preload in `index.html`.
 - Linee di fondo animate portate da `home/`: `<canvas class="bg-wave">`, CSS
   (`position: fixed`, maschera sfumata) e loop JS con lo stesso colore
   `rgba(201, 242, 79, …)` e la stessa reazione al puntatore.
 - Sezione **Studio** rimossa del tutto: link nella nav, sezione HTML, regole CSS,
   gestione di `.reveal-img` in `app.js`, controlli in `checks.mjs` e le tre foto in
   `assets/photos/` (cancellate anche dal repository GitHub).
-- Verifica: `node checks.mjs` → **122 PASS, 0 FAIL**.
+- Verifica: `node checks.mjs` → **129 PASS, 0 FAIL**.
 
 Le note qui sotto sono lo storico delle sessioni precedenti.
 

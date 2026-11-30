@@ -52,7 +52,7 @@ File pubblici: `index.html`, `styles.css`, `app.js`, `catalog.js`, `assets/`.
 Il JSON sorgente, lo script di aggiornamento, i report e `checks.mjs` possono restare
 nella copia di lavoro; non sono necessari alla pubblicazione.
 
-Gli URL locali usano il suffisso di versione `?v=6` (coerente su CSS e script) per
+Gli URL locali usano il suffisso di versione `?v=7` (coerente su CSS e script) per
 invalidare la cache: quando pubblichi una nuova versione del sito, incrementalo in modo
 uniforme in `index.html` e fai un ricaricamento completo. Per questa versione è
 importante copiare insieme `index.html`, `styles.css` e `app.js` (il player è ora
@@ -82,7 +82,9 @@ il sito già pronto funziona senza Node e senza Python.
 
 - Ogni copertina si illumina al passaggio del puntatore (bagliore dietro la
   copertina, non un filtro sull'immagine) e, alla selezione, **vola al centro** e
-  compie un mezzo giro: sul retro, il player del brano.
+  compie un mezzo giro: sul retro c'è **solo il player Spotify**, che occupa tutta
+  la finestra rettangolare del flyer, ridimensionato per restare leggibile con tutti
+  i controlli cliccabili. L'unico elemento non-Spotify è il piccolo pulsante Chiudi.
 - Il player è sempre l'iframe ufficiale del **singolo brano**
   `https://open.spotify.com/embed/track/ID`, creato a ogni selezione e rimosso a ogni
   chiusura (mai duplicato; l'audio precedente cessa). Nessun controller API, nessun
@@ -94,6 +96,9 @@ il sito già pronto funziona senza Node e senza Python.
   rimossa): nessuna copertina si sposta durante l'animazione.
 - Le varianti di rotazione (6 pose) sono controllate e riusate al ritorno: l'oggetto
   torna nella posizione riletta, senza salti.
+- **Una sola animazione alla volta**: se passi da una scheda all'altra, la preview
+  precedente viene chiusa prima di crearne un'altra; cliccando, tutte le preview
+  spariscono e resta solo il flyer. Nessuna animazione sovrapposta.
 - Chiusura (pulsante, Escape, clic fuori): iframe rimosso subito, ritorno alla
   griglia, focus restituito alla scheda, scroll ripristinato.
 - Il visitatore può dover premere **Play** nei controlli Spotify: non garantiamo
@@ -102,6 +107,8 @@ il sito già pronto funziona senza Node e senza Python.
 - ID non valido: errore locale nel pannello, nessun player, nessun ripiego.
 - `prefers-reduced-motion`: nessuna animazione (apertura/chiusura immediate);
   contenuti e player pienamente utilizzabili.
+- Il colore dell'interfaccia di Spotify è deciso da Spotify: l'iframe è cross-origin
+  e non può essere ricolorato dal CSS del sito (resta quindi il suo blu).
 
 ## Griglia
 
@@ -117,7 +124,8 @@ il sito già pronto funziona senza Node e senza Python.
 - Sezione dedicata intitolata **Spotify Mix**, subito prima di «Lavori»: contiene la
   playlist «Mixed by Paolino» (`https://open.spotify.com/playlist/44DcriEfc8xLOe1DLFdzKX`)
   embedded in `https://open.spotify.com/embed/playlist/44DcriEfc8xLOe1DLFdzKX`
-  (380px desktop, 250px sotto 559px, max-width 760px centrato).
+  (380px desktop, 760px di larghezza massima; sotto 559px va a tutta larghezza e
+  almeno 380px di altezza, così la lista riempie l'area invece di lasciare vuoto).
 
 ## Flip delle card
 
@@ -125,11 +133,11 @@ il sito già pronto funziona senza Node e senza Python.
   kevingrainger.co.uk: `perspective: 1000px`, facce `backface-visibility: hidden` con
   `transition: 0.6s`, fronte `rotateY(0 → 180deg)` e retro `rotateY(−180 → 0)` al
   passaggio del puntatore (e al focus tastiera).
-- Il fronte mostra la copertina; il retro mostra titolo + artista e, per il mouse/focus
-  puntatore preciso, la **preview del player Spotify del brano** (iframe
-  `open.spotify.com/embed/track/ID` creato all'hover e rimosso alla soglia: niente 15
-  iframe aperti insieme; su touch non viene creato). Al click si apre il player
-  completo nel flyer come da design esistente (la preview sparisce subito).
+- Il fronte mostra la copertina; il retro mostra **solo il player Spotify del brano**
+  (iframe `open.spotify.com/embed/track/ID` creato all'hover e rimosso alla soglia),
+  a tutta la dimensione della scheda. Su touch non viene creato. Viene creata sempre
+  **una sola preview alla volta**: passando a un'altra scheda la precedente si chiude.
+  Al click si apre il player completo nel flyer (tutte le preview spariscono subito).
 - Il bagliore resta dietro la scheda (separato dalla rotazione 3D) e compare solo con
   hover preciso (`(hover: hover) and (pointer: fine)`).
 - Al click, la copertina originale vola al centro e rivela il player del brano sul
