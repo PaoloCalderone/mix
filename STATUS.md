@@ -2,12 +2,16 @@
 
 ## Stato attuale (30 novembre 2026)
 
+- IFrame API ufficiale di Spotify (con fallback all'iframe diretto) per intercettare
+  `playback_started`/`playback_update`: al Play reale il player passa a un modale a
+  tutto il viewport (cornice di 16px cliccabile); clic fuori/Escape chiude e ferma
+  l'audio. Anche il player nella copertina riempie la scheda in verticale. `?v=8`.
 - Flyer: retro con **solo il player Spotify** a tutta la finestra rettangolare
   (senza titolo/artista/credito/stato/link; resta un piccolo pulsante Chiudi),
   rettangolo orizzontale calcolato per restare leggibile; preview delle card senza
   meta e **una sola animazione alla volta** (nuova preview chiude la precedente,
   il click chiude tutte). Playlist mobile a tutta larghezza e almeno 380px alta.
-  Suffisso `?v=7`. Il blu di Spotify non è personalizzabile (iframe cross-origin).
+  Il blu di Spotify non è personalizzabile (iframe cross-origin).
 - Sfondo e tipografia allineati a `home/`: `--bg: #0a0a09`, `--bg-alt: #121211`,
   `--text: #efece3`; font locali Archivo / Instrument Serif / IBM Plex Mono in
   `assets/fonts/`, con preload in `index.html`.
@@ -17,7 +21,7 @@
 - Sezione **Studio** rimossa del tutto: link nella nav, sezione HTML, regole CSS,
   gestione di `.reveal-img` in `app.js`, controlli in `checks.mjs` e le tre foto in
   `assets/photos/` (cancellate anche dal repository GitHub).
-- Verifica: `node checks.mjs` → **129 PASS, 0 FAIL**.
+- Verifica: `node checks.mjs` → **137 PASS, 0 FAIL**.
 
 Le note qui sotto sono lo storico delle sessioni precedenti.
 

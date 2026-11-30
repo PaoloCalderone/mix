@@ -33,6 +33,135 @@
     reducedMotion = false;
   }
 
+  /* ---------- Spotify IFrame API: serve per sapere quando il brano parte ---------- */
+
+  let spotifyApi = null;
+  let spotifyApiPromise = null;
+
+  function loadSpotifyApi() {
+    if (spotifyApi) return Promise.resolve(spotifyApi);
+    if (!spotifyApiPromise) {
+      spotifyApiPromise = new Promise((resolve) => {
+        const previous = window.onSpotifyIframeApiReady;
+        window.onSpotifyIframeApiReady = (API) => {
+          spotifyApi = API;
+          if (typeof previous === 'function') previous(API);
+          resolve(API);
+        };
+        const script = document.createElement('script');
+        script.src = 'https://open.spotify.com/embed/iframe-api/v1';
+        script.async = true;
+        if (document.head && document.head.append) document.head.append(script);
+        else resolve(null); // ambienti senza head (test): si usa l'iframe diretto
+      });
+    }
+    return spotifyApiPromise;
+  }
+  loadSpotifyApi();
+
+  /* Player API: oggetto sincrono riempito dal callback di createController.
+     Se l'API non è disponibile si ricade sull'iframe diretto. */
+  function createApiPlayer(container, track, onPlay) {
+    if (!spotifyApi || typeof spotifyApi.createController !== 'function') return null;
+    const player = {
+      frame: null,
+      controller: null,
+      dead: false,
+      destroy() {
+        this.dead = true;
+        if (this.controller) {
+          try {
+            this.controller.destroy();
+          } catch {
+            /* noop */
+          }
+        }
+      },
+    };
+    try {
+      spotifyApi.createController(
+        container,
+        {
+          uri: 'spotify:track:' + track.id,
+          width: Math.max(280, Math.round(container.clientWidth || 320)),
+          height: Math.max(240, Math.round(container.clientHeight || 240)),
+        },
+        (controller) => {
+          if (!controller) return;
+          if (player.dead) {
+            try {
+              controller.destroy();
+            } catch {
+              /* noop */
+            }
+            return;
+          }
+          player.controller = controller;
+          player.frame = container.querySelector('iframe');
+          if (player.frame) {
+            player.frame.loading = 'eager';
+            player.frame.setAttribute('allow', 'autoplay; fullscreen; encrypted-media; picture-in-picture');
+          }
+          const started = () => {
+            if (!player.dead) onPlay();
+          };
+          controller.addListener('playback_started', started);
+          controller.addListener('playback_update', (data) => {
+            if (data && data.isPaused === false) started();
+          });
+        }
+      );
+    } catch {
+      return null;
+    }
+    return player;
+  }
+
+  /* ---------- Schermo intero: un solo player alla volta ---------- */
+
+  let fsPlayer = null;
+  let fsOverlay = null;
+
+  function onFullscreenKey(e) {
+    if (e.key === 'Escape') exitFullscreen();
+  }
+
+  function exitFullscreen() {
+    if (!fsPlayer) return;
+    const current = fsPlayer;
+    fsPlayer = null; // prima di chiamare stop, per evitare ricorsioni
+    window.removeEventListener('keydown', onFullscreenKey);
+    if (fsOverlay) {
+      fsOverlay.remove();
+      fsOverlay = null;
+    }
+    current.target.classList.remove('is-fullscreen');
+    rootEl.classList.remove('player-fullscreen');
+    if (current.prevOverflow !== undefined) document.body.style.overflow = current.prevOverflow;
+    if (current.stop) current.stop();
+  }
+
+  function promoteToFullscreen(target, stop, kind) {
+    if (fsPlayer) return; // una sola riproduzione a schermo intero
+    const overlay = document.createElement('div');
+    overlay.setAttribute('id', 'player-fs-overlay');
+    overlay.className = 'player-fs-overlay';
+    overlay.setAttribute('aria-hidden', 'true');
+    document.body.append(overlay);
+    fsOverlay = overlay;
+    fsPlayer = {
+      target,
+      stop,
+      kind,
+      prevOverflow: kind === 'preview' ? document.body.style.overflow : undefined,
+    };
+    target.classList.add('is-fullscreen');
+    rootEl.classList.add('player-fullscreen');
+    if (kind === 'preview') document.body.style.overflow = 'hidden';
+    overlay.addEventListener('click', exitFullscreen);
+    window.addEventListener('keydown', onFullscreenKey);
+  }
+
   /* ---------- Altezza header reale → --header-h (per la hero) ---------- */
 
   const header = $('.site-header');
@@ -62,6 +191,7 @@
   let activePreviewCleanup = null;
   function clearActivePreview() {
     if (!activePreviewCleanup) return;
+    if (fsPlayer && fsPlayer.kind === 'preview') exitFullscreen();
     const cleanup = activePreviewCleanup;
     activePreviewCleanup = null;
     cleanup();
@@ -157,14 +287,10 @@
     flipper.append(front, back);
     btn.append(flipper);
 
-    // Solo su puntatori precisi (mouse/trackpad fine) con hover preciso.
-    // La preview mostra il player Spotify del brano scaled per stare DENTRO
-    // la scheda a qualsiasi larghezza: niente contenuto tagliato.
-    const PREVIEW_W = 360;
-    const PREVIEW_H = 240;
+    // Solo su puntatori precisi: il player riempie la scheda in verticale.
     let previewIframe = null;
+    let previewPlayer = null; // controller dell'API, quando disponibile
     let previewTimer = null;
-    let resizeObserver = null;
     const previewAllowed = () => {
       try {
         return window.matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -173,46 +299,31 @@
       }
     };
 
-    const fitPreview = () => {
-      if (!previewIframe) return;
-      const pw = preview.clientWidth;
-      const ph = preview.clientHeight;
-      if (!pw || !ph) return;
-      const scale = Math.min(pw / PREVIEW_W, ph / PREVIEW_H);
-      previewIframe.style.left = Math.max(0, (pw - PREVIEW_W * scale) / 2) + 'px';
-      previewIframe.style.top = Math.max(0, (ph - PREVIEW_H * scale) / 2) + 'px';
-      previewIframe.style.transform = `scale(${scale})`;
-    };
-
     const createPreview = () => {
-      if (previewIframe || !previewAllowed()) return;
+      if (previewIframe || previewPlayer || !previewAllowed()) return;
       clearActivePreview(); // chiude l'eventuale preview (o timer) di un'altra scheda
       activePreviewCleanup = removePreview; // anche se il timer è ancora in sospeso
       previewTimer = setTimeout(() => {
-        if (previewIframe) return;
+        if (previewIframe || previewPlayer) return;
         if (!previewAllowed()) return;
+        if (activePreviewCleanup !== removePreview) return;
+
+        // API ufficiale: intercetta il Play reale e apre lo schermo intero.
+        previewPlayer = createApiPlayer(preview, track, () => {
+          promoteToFullscreen(li, removePreview, 'preview');
+        });
+        if (previewPlayer) return; // il frame arriva dal callback dell'API
+
+        // Fallback senza API: iframe diretto a tutta la scheda.
         const f = document.createElement('iframe');
         f.src = EMBED_TRACK_BASE + track.id;
         f.title = `Player Spotify: ${track.title} — ${track.artist}`;
         f.loading = 'eager';
         f.allow = 'autoplay; fullscreen; encrypted-media; picture-in-picture';
-        f.style.width = PREVIEW_W + 'px';
-        f.style.height = PREVIEW_H + 'px';
-        f.style.transformOrigin = 'top left';
+        f.style.width = '100%';
+        f.style.height = '100%';
         preview.append(f);
         previewIframe = f;
-        activePreviewCleanup = removePreview;
-        fitPreview();
-        try {
-          if ('ResizeObserver' in window) {
-            if (!resizeObserver) {
-              resizeObserver = new ResizeObserver(() => fitPreview());
-              resizeObserver.observe(preview);
-            }
-          }
-        } catch {
-          /* ResizeObserver non disponibile: il fit s'irradita comunque una volta */
-        }
       }, 120);
     };
 
@@ -222,17 +333,13 @@
         clearTimeout(previewTimer);
         previewTimer = null;
       }
+      if (previewPlayer) {
+        previewPlayer.destroy();
+        previewPlayer = null;
+      }
       if (previewIframe) {
         previewIframe.remove();
         previewIframe = null;
-      }
-      if (resizeObserver) {
-        try {
-          resizeObserver.disconnect();
-        } catch {
-          /* noop */
-        }
-        resizeObserver = null;
       }
     };
 
@@ -242,6 +349,8 @@
     btn.addEventListener('blur', removePreview);
     // se la selezione apre il player, la preview esce subito (niente doppio audio)
     btn._cleanupPreview = removePreview;
+    // gancio per i test: stesso percorso dell'evento playback_started dell'API
+    li._simulatePlay = () => promoteToFullscreen(li, removePreview, 'preview');
 
     // Ogni scheda cattura il PROPRIO oggetto track: mai un indice globale condiviso.
     btn.addEventListener('click', () => selectTrack(track, btn));
@@ -321,6 +430,7 @@
   let activeTrigger = null; // scheda da cui proviene la selezione
   let activeCover = null; // .track-cover nella griglia (nascosta durante il volo)
   let activeIframe = null;
+  let activeApiPlayer = null; // controller API del flyer, quando disponibile
   let activeVariant = null; // variante dell'apertura corrente (riusata al ritorno)
   let activeAnims = []; // tutte le animazioni attive (vanno annullate in un colpo)
   let opToken = 0; // le callback di animazioni annullate diventano innocue
@@ -338,15 +448,26 @@
   }
 
   function removePlayerIframe() {
+    if (activeApiPlayer) {
+      activeApiPlayer.destroy(); // interrompe l'audio
+      activeApiPlayer = null;
+    }
     if (activeIframe) {
-      activeIframe.remove(); // interrompe l'audio
+      activeIframe.remove(); // interrompe l'audio (fallback senza API)
       activeIframe = null;
     }
   }
 
   function createPlayerIframe(track) {
-    removePlayerIframe(); // un solo iframe alla volta
+    removePlayerIframe(); // un solo player alla volta
     if (!embedMount) return null;
+
+    // Con l'API il Play reale apre lo schermo intero senza perdere l'audio.
+    activeApiPlayer = createApiPlayer(embedMount, track, () => {
+      promoteToFullscreen(flyer, closePlayer, 'flyer');
+    });
+    if (activeApiPlayer) return null;
+
     const f = document.createElement('iframe');
     f.src = EMBED_TRACK_BASE + track.id;
     f.title = `Player Spotify: ${track.title} — ${track.artist}`;
@@ -497,6 +618,7 @@
 
   function selectTrack(track, trigger) {
     if (state === 'opening' || state === 'closing') return; // attivazioni duplicate
+    exitFullscreen(); // una nuova selezione chiude sempre lo schermo intero
     if (state === 'open') {
       finishClose(true); // pulizia sincrona, poi nuova selezione
     }
@@ -677,6 +799,7 @@
   }
 
   function finishClose(immediate) {
+    exitFullscreen(); // se era a schermo intero, overlay e classe vengono via
     cancelCurrentAnims();
     removePlayerIframe(); // idempotente: nessuna istanza residua
 
@@ -734,6 +857,7 @@
     getVariantIndex: () => (activeVariant ? VARIANTS.indexOf(activeVariant) : -1),
     getIframes: () => (embedMount ? embedMount.children.filter((c) => c.tagName === 'IFRAME') : []),
     getFlyer: () => flyer,
+    simulateFlyerPlay: () => promoteToFullscreen(flyer, closePlayer, 'flyer'),
     variants: VARIANTS,
   };
 

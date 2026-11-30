@@ -443,14 +443,13 @@ h2 { color: var(--accent); }
 
 /* senza hover preciso (touch) la faccia resta semplicemente scura */
 .track-preview:empty { display: block; }
+/* il player copre tutta la scheda, in verticale come in orizzontale */
 .track-preview iframe {
   position: absolute;
-  top: 0;
-  left: 0;
+  inset: 0;
   display: block;
-  width: 360px;
-  height: 240px;
-  transform-origin: top left;
+  width: 100% !important;
+  height: 100% !important;
   border: 0;
   background: #121212;
 }
@@ -808,6 +807,53 @@ h2 { color: var(--accent); }
   display: block;
 }
 
+/* ---------- Riproduzione a schermo intero ---------- */
+
+/* una cornice di 16px resta cliccabile: è il «fuori dal player» che chiude */
+.player-fs-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(4, 5, 4, 0.92);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+html.player-fullscreen .track.is-fullscreen .track-glow { display: none; }
+html.player-fullscreen .track.is-fullscreen .track-front { display: none; }
+html.player-fullscreen .track.is-fullscreen .track-card,
+html.player-fullscreen .track.is-fullscreen .track-flipper,
+html.player-fullscreen .track.is-fullscreen .track-face {
+  perspective: none !important;
+  transform: none !important;
+  transform-style: flat !important;
+  -webkit-transform-style: flat !important;
+  backface-visibility: visible !important;
+  -webkit-backface-visibility: visible !important;
+  transition: none !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+}
+html.player-fullscreen .track.is-fullscreen .track-preview {
+  position: fixed;
+  inset: 16px;
+  z-index: 1001;
+  width: calc(100vw - 32px);
+  height: calc(100vh - 32px);
+  border-radius: 12px;
+  overflow: hidden;
+}
+html.player-fullscreen .flyer.is-fullscreen {
+  left: 16px !important;
+  top: 16px !important;
+  width: calc(100vw - 32px) !important;
+  height: calc(100vh - 32px) !important;
+  z-index: 1001;
+  transform: none !important;
+}
+html.player-fullscreen .flyer.is-fullscreen .flyer-inner { transform: rotateY(180deg) !important; }
+html.player-fullscreen .flyer.is-fullscreen .flyer-face { border-radius: 12px; }
+
 /* ---------- Tablet / telefono ---------- */
 
 @media (max-width: 959px) {
@@ -844,6 +890,17 @@ h2 { color: var(--accent); }
   .intro-text { gap: 12px; margin-bottom: 24px; }
 
   .back-head { top: 6px; right: 6px; }
+  html.player-fullscreen .track.is-fullscreen .track-preview {
+    inset: 8px;
+    width: calc(100vw - 16px);
+    height: calc(100vh - 16px);
+  }
+  html.player-fullscreen .flyer.is-fullscreen {
+    left: 8px !important;
+    top: 8px !important;
+    width: calc(100vw - 16px) !important;
+    height: calc(100vh - 16px) !important;
+  }
 }
 
 /* ---------- Ingressi allo scroll (solo se JS + observer disponibili) ---------- */
