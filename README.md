@@ -52,7 +52,7 @@ File pubblici: `index.html`, `styles.css`, `app.js`, `catalog.js`, `assets/`.
 Il JSON sorgente, lo script di aggiornamento, i report e `checks.mjs` possono restare
 nella copia di lavoro; non sono necessari alla pubblicazione.
 
-Gli URL locali usano il suffisso di versione `?v=8` (coerente su CSS e script) per
+Gli URL locali usano il suffisso di versione `?v=9` (coerente su CSS e script) per
 invalidare la cache: quando pubblichi una nuova versione del sito, incrementalo in modo
 uniforme in `index.html` e fai un ricaricamento completo. Per questa versione è
 importante copiare insieme `index.html`, `styles.css` e `app.js` (il player è ora
@@ -89,7 +89,7 @@ il sito già pronto funziona senza Node e senza Python.
   ufficiale (`playback_started` / `playback_update`) per sapere quando parte la
   riproduzione, con ripiego sull'iframe diretto `/embed/track/ID` se l'API non è
   disponibile. Nessun avvio automatico, nessun `/embed/playlist/`.
-- **Play reale → schermo intero**: quando il brano parte (sia dalla preview della
+- **Play reale → finestra più grande centrata**: quando il brano parte (sia dalla preview della
   copertina sia dal flyer), il player passa a un modale che copre il viewport tranne
   una cornice cliccabile; l'audio continua finché non si clicca fuori dal player
   (o Escape). In quel momento il player viene distrutto e l'audio si ferma.

@@ -5,7 +5,7 @@
 - IFrame API ufficiale di Spotify (con fallback all'iframe diretto) per intercettare
   `playback_started`/`playback_update`: al Play reale il player passa a un modale a
   tutto il viewport (cornice di 16px cliccabile); clic fuori/Escape chiude e ferma
-  l'audio. Anche il player nella copertina riempie la scheda in verticale. `?v=8`.
+  l'audio. Anche il player nella copertina riempie la scheda in verticale. `?v=9`.
 - Flyer: retro con **solo il player Spotify** a tutta la finestra rettangolare
   (senza titolo/artista/credito/stato/link; resta un piccolo pulsante Chiudi),
   rettangolo orizzontale calcolato per restare leggibile; preview delle card senza

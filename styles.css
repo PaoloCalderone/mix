@@ -834,22 +834,26 @@ html.player-fullscreen .track.is-fullscreen .track-face {
   box-shadow: none !important;
   overflow: visible !important;
 }
+/* al Play: finestra più grande, centrata sopra il sito (non a tutto schermo) */
 html.player-fullscreen .track.is-fullscreen .track-preview {
   position: fixed;
-  inset: 16px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
   z-index: 1001;
-  width: calc(100vw - 32px);
-  height: calc(100vh - 32px);
+  width: min(720px, 84vw);
+  height: min(460px, 62vh);
   border-radius: 12px;
   overflow: hidden;
+  inset: auto;
 }
 html.player-fullscreen .flyer.is-fullscreen {
-  left: 16px !important;
-  top: 16px !important;
-  width: calc(100vw - 32px) !important;
-  height: calc(100vh - 32px) !important;
+  left: 50% !important;
+  top: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  width: min(720px, 84vw) !important;
+  height: min(460px, 62vh) !important;
   z-index: 1001;
-  transform: none !important;
 }
 html.player-fullscreen .flyer.is-fullscreen .flyer-inner { transform: rotateY(180deg) !important; }
 html.player-fullscreen .flyer.is-fullscreen .flyer-face { border-radius: 12px; }
@@ -891,15 +895,12 @@ html.player-fullscreen .flyer.is-fullscreen .flyer-face { border-radius: 12px; }
 
   .back-head { top: 6px; right: 6px; }
   html.player-fullscreen .track.is-fullscreen .track-preview {
-    inset: 8px;
-    width: calc(100vw - 16px);
-    height: calc(100vh - 16px);
+    width: min(92vw, 720px);
+    height: min(58vh, 460px);
   }
   html.player-fullscreen .flyer.is-fullscreen {
-    left: 8px !important;
-    top: 8px !important;
-    width: calc(100vw - 16px) !important;
-    height: calc(100vh - 16px) !important;
+    width: min(92vw, 720px) !important;
+    height: min(58vh, 460px) !important;
   }
 }
 

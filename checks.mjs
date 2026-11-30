@@ -99,7 +99,7 @@ const html = read('index.html');
 check('nessuno script iframe-api/v1', !html.includes('iframe-api/v1'));
 check('nessun onSpotifyIframeApiReady', !html.includes('onSpotifyIframeApiReady'));
 check('dialog + overlay + flyer presenti', html.includes('id="player-panel"') && html.includes('id="panel-overlay"') && html.includes('id="flyer"'));
-check('suffisso versione ?v=8 coerente', (html.match(/\?v=8"/g) || []).length >= 3);
+check('suffisso versione ?v=9 coerente', (html.match(/\?v=9"/g) || []).length >= 3);
 check('canvas delle linee di fondo presente', /<canvas class="bg-wave" aria-hidden="true"><\/canvas>/.test(html));
 check('hero: min-height vh + svh con fallback (CSS)', /min-height:\s*calc\(100vh - var\(--header-h\)\)/.test(read('styles.css')) && /min-height:\s*calc\(100svh - var\(--header-h\)\)/.test(read('styles.css')));
 check('hero: CTA «Esplora i brani» → #lavori', html.includes('Esplora i brani') && /href="#lavori"/.test(html));
@@ -142,7 +142,7 @@ check('playlist mobile: tutta larghezza e più alta', /max-width:\s*559px[\s\S]*
 check('scheda: retro solo player, nessuna meta', appSrc.includes('back.append(preview)') && !appSrc.includes('track-back-meta'));
 check('flyer: rettangolo orizzontale leggibile', /Math\.max\(240, Math\.round\(width \* 0\.62\)\)/.test(appSrc));
 check('card: player a tutta l\'altezza della scheda', /\.track-preview iframe\s*\{[^}]*width:\s*100% !important[^}]*height:\s*100% !important/s.test(css));
-check('play reale → fullscreen con cornice cliccabile', css.includes('html.player-fullscreen') && css.includes('.player-fs-overlay') && /inset:\s*16px/.test(css));
+check('play reale → finestra centrata sopra il sito', css.includes('html.player-fullscreen') && css.includes('.player-fs-overlay') && /translate\(-50%, -50%\)/.test(css));
 check('API Spotify per rilevare playback_started', appSrc.includes('iframe-api/v1') && appSrc.includes('playback_started') && appSrc.includes('playback_update'));
 check('[hidden] !important presente', /hidden\]\s*\{\s*display:\s*none\s*!important/s.test(css));
 check('durate/easing come variabili', css.includes('--dur-flip') && css.includes('--dur-fast') && css.includes('--dur-med'));
