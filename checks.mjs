@@ -99,7 +99,8 @@ const html = read('index.html');
 check('nessuno script iframe-api/v1', !html.includes('iframe-api/v1'));
 check('nessun onSpotifyIframeApiReady', !html.includes('onSpotifyIframeApiReady'));
 check('dialog + overlay + flyer presenti', html.includes('id="player-panel"') && html.includes('id="panel-overlay"') && html.includes('id="flyer"'));
-check('suffisso versione ?v=5 coerente', (html.match(/\?v=5"/g) || []).length >= 3);
+check('suffisso versione ?v=6 coerente', (html.match(/\?v=6"/g) || []).length >= 3);
+check('canvas delle linee di fondo presente', /<canvas class="bg-wave" aria-hidden="true"><\/canvas>/.test(html));
 check('hero: min-height vh + svh con fallback (CSS)', /min-height:\s*calc\(100vh - var\(--header-h\)\)/.test(read('styles.css')) && /min-height:\s*calc\(100svh - var\(--header-h\)\)/.test(read('styles.css')));
 check('hero: CTA «Esplora i brani» → #lavori', html.includes('Esplora i brani') && /href="#lavori"/.test(html));
 check('servizi: testi nuovi presenti', html.includes('costruisce il rapporto fra le tracce') && html.includes('riguarda il brano nel suo insieme') && html.includes('mette in relazione l\'idea musicale'));
@@ -118,6 +119,9 @@ check('playlist embedded nell\'iframe', html.includes('https://open.spotify.com/
 section('styles.css');
 
 const css = read('styles.css');
+const appSrc = read('app.js');
+check('bg-wave: canvas fisso dietro tutto come home', /\.bg-wave\s*\{[^}]*position:\s*fixed[^}]*z-index:\s*0[^}]*pointer-events:\s*none/s.test(css) && css.includes('mask-image: linear-gradient'));
+check('linee di fondo: colore #c9f24f e animazione come home', appSrc.includes('const lime = [201, 242, 79]') && appSrc.includes('requestAnimationFrame(loop)') && appSrc.includes('pointermove'));
 check('accento verde acido #c9f24f', css.includes('--accent: #c9f24f'));
 check('sfondo/testo di home (#0a0a09, #121211, #efece3)', css.includes('--bg: #0a0a09') && css.includes('--bg-alt: #121211') && css.includes('--text: #efece3'));
 check('font di home (Archivo / Instrument Serif / IBM Plex Mono)', css.includes('@font-face') && css.includes('--font: "Archivo"') && css.includes('--font-serif: "Instrument Serif"') && css.includes('--font-mono: "IBM Plex Mono"'));

@@ -4,11 +4,14 @@
 
 - Sfondo e tipografia allineati a `home/`: `--bg: #0a0a09`, `--bg-alt: #121211`,
   `--text: #efece3`; font locali Archivo / Instrument Serif / IBM Plex Mono in
-  `assets/fonts/`, con preload in `index.html` e suffisso `?v=5`.
+  `assets/fonts/`, con preload in `index.html` e suffisso `?v=6`.
+- Linee di fondo animate portate da `home/`: `<canvas class="bg-wave">`, CSS
+  (`position: fixed`, maschera sfumata) e loop JS con lo stesso colore
+  `rgba(201, 242, 79, …)` e la stessa reazione al puntatore.
 - Sezione **Studio** rimossa del tutto: link nella nav, sezione HTML, regole CSS,
   gestione di `.reveal-img` in `app.js`, controlli in `checks.mjs` e le tre foto in
   `assets/photos/` (cancellate anche dal repository GitHub).
-- Verifica: `node checks.mjs` → **119 PASS, 0 FAIL**.
+- Verifica: `node checks.mjs` → **122 PASS, 0 FAIL**.
 
 Le note qui sotto sono lo storico delle sessioni precedenti.
 

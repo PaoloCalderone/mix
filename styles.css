@@ -106,6 +106,24 @@ body {
 
 img { display: block; max-width: 100%; }
 
+/* Linee di fondo: identiche a home.paolinosound.com (canvas fisso dietro tutto). */
+.bg-wave {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.9;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent);
+}
+main,
+.site-footer {
+  position: relative;
+  z-index: 1;
+}
+
 .container {
   max-width: 1200px;
   margin: 0 auto;
@@ -267,7 +285,7 @@ img { display: block; max-width: 100%; }
 /* ---------- Sezioni ---------- */
 
 .section { padding: 64px 0; }
-.section-alt { background: var(--bg-alt); }
+.section-alt { background: rgba(18, 18, 17, 0.86); }
 
 .section-head {
   display: flex;

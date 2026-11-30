@@ -16,8 +16,10 @@ Sito statico (HTML + CSS + JavaScript nativi, nessun framework) con:
 Tema: sfondo e tipografia identici a home.paolinosound.com: fondo `#0a0a09`
 (sezioni alternate `#121211`), testo `#efece3`, accento verde acido `#c9f24f`
 (luce, non segnalazione; `--accent-dim` `rgba(201, 242, 79, 0.16)`, hover
-`#d8ff66`, testo su accento `#101208`). Font locali: Archivo per i testi,
-Instrument Serif per l'accento del titolo, IBM Plex Mono per etichette e note.
+`#d8ff66`, testo su accento `#101208`). Stesso canvas di home con 32 linee verdi
+acidhe in movimento, fisso dietro le sezioni e sensibile al puntatore. Font
+locali: Archivo per i testi, Instrument Serif per l'accento del titolo, IBM Plex
+Mono per etichette e note.
 
 ## Apertura locale
 
@@ -50,7 +52,7 @@ File pubblici: `index.html`, `styles.css`, `app.js`, `catalog.js`, `assets/`.
 Il JSON sorgente, lo script di aggiornamento, i report e `checks.mjs` possono restare
 nella copia di lavoro; non sono necessari alla pubblicazione.
 
-Gli URL locali usano il suffisso di versione `?v=5` (coerente su CSS e script) per
+Gli URL locali usano il suffisso di versione `?v=6` (coerente su CSS e script) per
 invalidare la cache: quando pubblichi una nuova versione del sito, incrementalo in modo
 uniforme in `index.html` e fai un ricaricamento completo. Per questa versione è
 importante copiare insieme `index.html`, `styles.css` e `app.js` (il player è ora

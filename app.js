@@ -734,6 +734,151 @@
     variants: VARIANTS,
   };
 
+  /* ---------- Linee di fondo (canvas, identiche a home) ---------- */
+
+  const waveCanvas = $('.bg-wave');
+
+  if (waveCanvas && waveCanvas.getContext) {
+    const ctx = waveCanvas.getContext('2d');
+    let w = 0;
+    let h = 0;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const pointer = { x: 0, y: 0, active: false };
+    const start = performance.now();
+    let draw;
+
+    const rows = 32;
+    const linePositions = [];
+    const rawGaps = [];
+    let rawTotal = 0;
+    let seed = 20261130;
+    const span = 2.9;
+
+    for (let i = 0; i < rows - 1; i++) {
+      seed = (seed * 1664525 + 1013904223) % 4294967296;
+      const depth = i / (rows - 2);
+      const raw = (0.25 + (seed / 4294967296) * 1.9) * (1 + depth * 0.3);
+      rawGaps.push(raw);
+      rawTotal += raw;
+    }
+
+    const minGap = 0.055;
+    const extra = span - minGap * (rows - 1);
+    let lineY = -0.25;
+
+    linePositions.push(lineY);
+
+    for (let i = 0; i < rawGaps.length; i++) {
+      lineY += minGap + (rawGaps[i] / rawTotal) * extra;
+      linePositions.push(lineY);
+    }
+
+    const sizeWave = () => {
+      const rect = waveCanvas.getBoundingClientRect();
+      w = rect.width;
+      h = rect.height;
+      waveCanvas.width = Math.round(w * dpr);
+      waveCanvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (draw) draw(performance.now());
+    };
+
+    window.addEventListener('resize', sizeWave);
+
+    window.addEventListener(
+      'pointermove',
+      (e) => {
+        pointer.x = e.clientX;
+        pointer.y = e.clientY;
+        pointer.active = true;
+
+        if (reducedMotion && draw) draw(performance.now());
+      },
+      { passive: true }
+    );
+
+    draw = (now) => {
+      const t = (now - start) / 1000;
+      ctx.clearRect(0, 0, w, h);
+
+      const step = Math.max(6, w / 240);
+      const radius = 270;
+      const lime = [201, 242, 79];
+      const intensities = [0.12, 0.26, 0.07, 0.18];
+      const scrollShift = (window.scrollY / h) * 0.55;
+
+      for (let r = 0; r < rows; r++) {
+        const pos = linePositions[r] - scrollShift;
+
+        if (pos < -0.08 || pos > 1.08) continue;
+
+        const drift = Math.sin(t * (0.16 + r * 0.012) + r * 1.7) * (10 + r * 0.5);
+        const baseY = h * pos + drift;
+        const amp = 4 + (r % 4) * 1.6;
+        const freq = 4 + (r % 5) * 1.3;
+        const baseAlpha = intensities[r % intensities.length];
+        let rowInfluence = 0;
+
+        ctx.beginPath();
+
+        for (let x = 0; x <= w; x += step) {
+          const nx = x / w;
+          const phase = t * (0.28 + r * 0.035);
+          const wave =
+            Math.sin(nx * freq + phase) * amp +
+            Math.sin(nx * freq * 3.1 - phase * 0.7) * amp * 0.35;
+
+          let dist = radius;
+          let influence = 0;
+
+          if (pointer.active) {
+            const dx = x - pointer.x;
+            const dy = baseY - pointer.y;
+            dist = Math.sqrt(dx * dx + dy * dy);
+
+            if (dist < radius) {
+              influence = Math.pow(1 - dist / radius, 2);
+
+              if (influence > rowInfluence) rowInfluence = influence;
+            }
+          }
+
+          const y =
+            baseY +
+            wave * (1 + influence * 3.4) +
+            influence * Math.sin(dist * 0.03 - t * 2.2) * 7;
+
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+
+        const alpha = Math.min(baseAlpha * (1 + rowInfluence * 2.2), 0.55);
+        ctx.strokeStyle = 'rgba(' + lime[0] + ',' + lime[1] + ',' + lime[2] + ',' + alpha.toFixed(3) + ')';
+        ctx.lineWidth = baseAlpha >= 0.18 ? 1.2 : 1;
+
+        if (baseAlpha >= 0.18) {
+          ctx.shadowColor = 'rgba(' + lime[0] + ',' + lime[1] + ',' + lime[2] + ',0.35)';
+          ctx.shadowBlur = 10 + rowInfluence * 12;
+        } else {
+          ctx.shadowBlur = 0;
+        }
+
+        ctx.stroke();
+      }
+
+      ctx.shadowBlur = 0;
+    };
+
+    sizeWave();
+
+    const loop = (now) => {
+      draw(now);
+      requestAnimationFrame(loop);
+    };
+
+    requestAnimationFrame(loop);
+  }
+
   /* --- Avvio --- */
   initGrid();
 })();
