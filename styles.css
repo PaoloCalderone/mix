@@ -1,23 +1,83 @@
 /* ============================================================
    Paolo Calderone — portfolio musicale
    Direzione: fondo carbone, testo avorio, accento verde acido.
-   Linguaggio di movimento: luce verde acido, flip 3D, ingressi brevi.
+   Tipografia e sfondo allineati a home.paolinosound.com:
+   Archivo (testo), Instrument Serif (accenti), IBM Plex Mono (etichette).
    ============================================================ */
 
+@font-face {
+  font-family: "Archivo";
+  src: url("assets/fonts/archivo-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Archivo";
+  src: url("assets/fonts/archivo-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Archivo";
+  src: url("assets/fonts/archivo-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Archivo";
+  src: url("assets/fonts/archivo-800.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("assets/fonts/instrument-serif-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("assets/fonts/instrument-serif-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("assets/fonts/plex-mono-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("assets/fonts/plex-mono-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
-  --bg: #0f110f;
-  --bg-alt: #141614;
+  --bg: #0a0a09;
+  --bg-alt: #121211;
   --bg-raised: #1a1d1a;
-  --text: #f2efe6;
-  --text-dim: #a8a79c;
+  --text: #efece3;
+  --text-dim: rgba(239, 236, 227, 0.52);
   --accent: #c9f24f;
   --accent-ink: #101208;
   --accent-dim: rgba(201, 242, 79, 0.16);
   --glow: #c9f24f;
-  --line: rgba(242, 239, 230, 0.09);
-  --line-strong: rgba(242, 239, 230, 0.18);
+  --line: rgba(239, 236, 227, 0.13);
+  --line-strong: rgba(239, 236, 227, 0.24);
   --radius: 10px;
-  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", monospace;
   --header-h: 56px;
   /* ritmo visivo unico */
   --dur-fast: 180ms;   /* hover / focus */
@@ -112,8 +172,10 @@ img { display: block; max-width: 100%; }
 
 .site-nav { display: flex; gap: 24px; }
 .site-nav a {
-  font-size: 14px;
-  letter-spacing: 0.04em;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   color: var(--text-dim);
   text-decoration: none;
   padding: 6px 2px;
@@ -141,9 +203,10 @@ img { display: block; max-width: 100%; }
 }
 
 .intro .tagline {
-  font-size: clamp(13px, 1.6vw, 15px);
-  font-weight: 600;
-  letter-spacing: 0.22em;
+  font-family: var(--font-mono);
+  font-size: clamp(12px, 1.5vw, 13px);
+  font-weight: 500;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--accent);
   margin-bottom: 14px;
@@ -152,9 +215,17 @@ img { display: block; max-width: 100%; }
 .intro h1 {
   font-size: clamp(2.6rem, 7vw, 4.6rem);
   line-height: 1.02;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.045em;
   font-weight: 800;
+  text-transform: uppercase;
   margin-bottom: 22px;
+}
+.intro h1 .serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  text-transform: none;
 }
 
 .intro-text {
@@ -213,7 +284,12 @@ img { display: block; max-width: 100%; }
 }
 /* Tutti i titoli h2 (sezioni e player): verde acido accento, non bianco */
 h2 { color: var(--accent); }
-.section-note { font-size: 14px; color: var(--text-dim); }
+.section-note {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--text-dim);
+}
 
 /* ---------- Griglia lavori ---------- */
 
@@ -492,22 +568,6 @@ h2 { color: var(--accent); }
 .service p { color: var(--text-dim); font-size: 15.5px; }
 .service p + p { margin-top: 12px; }
 
-/* ---------- Studio ---------- */
-
-.studio-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-}
-.studio-grid img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 3 / 2;
-  object-fit: cover;
-  border-radius: var(--radius);
-  border: 1px solid var(--line);
-}
-
 /* ---------- Contatti ---------- */
 
 .contact-layout {
@@ -768,10 +828,9 @@ h2 { color: var(--accent); }
   body { font-size: 16px; }
   .section { padding: 44px 0; }
   .services { grid-template-columns: 1fr; }
-  .studio-grid { grid-template-columns: 1fr; gap: 12px; }
   .contact-layout { grid-template-columns: 1fr; gap: 28px; }
   .site-nav { gap: 16px; }
-  .site-nav a { font-size: 13px; }
+  .site-nav a { font-size: 11px; }
   .brand { font-size: 13px; letter-spacing: 0.08em; }
 }
 
@@ -804,20 +863,6 @@ html.js-anim .reveal.is-revealed {
   transform: none;
 }
 
-/* immagini: fade + scale-in (ingresso più morbido) */
-html.js-anim .reveal-img {
-  opacity: 0;
-  transform: scale(0.94) translateY(16px);
-  transition:
-    opacity var(--dur-med) var(--ease-out),
-    transform var(--dur-med) var(--ease-out);
-  transition-delay: var(--reveal-delay, 0ms);
-}
-html.js-anim .reveal-img.is-revealed {
-  opacity: 1;
-  transform: none;
-}
-
 /* ---------- Animazioni ridotte ---------- */
 
 @media (prefers-reduced-motion: reduce) {
@@ -831,8 +876,7 @@ html.js-anim .reveal-img.is-revealed {
     animation-iteration-count: 1 !important;
     transition-duration: 0.001s !important;
   }
-  html.js-anim .reveal,
-  html.js-anim .reveal-img {
+  html.js-anim .reveal {
     opacity: 1;
     transform: none;
     transition: none;

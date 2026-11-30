@@ -279,9 +279,7 @@
       },
       { threshold: 0.12, rootMargin: '0px 0px -6% 0px' }
     );
-    // due query separate: stesso effetto, robusto anche ad ambienti minimali
     rootEl.querySelectorAll('.reveal').forEach((el) => io.observe(el));
-    rootEl.querySelectorAll('.reveal-img').forEach((el) => io.observe(el));
   }
 
   /* ---------- Player: flyer con flip ---------- */

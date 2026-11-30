@@ -10,11 +10,14 @@ Sito statico (HTML + CSS + JavaScript nativi, nessun framework) con:
   «Latest music» di kevingrainger.co.uk (fronte 0 → 180, retro −180 → 0, .6s,
   prospettiva 1000px), che rivela la preview del player sul retro;
 - **servizi** (Mixing, Mastering, Production) con i testi approvati;
-- studio, contatti (FormSubmit) e footer invariati.
+- contatti (FormSubmit) e footer invariati. La sezione studio e le sue immagini
+  sono state rimosse dal sito e dal repository.
 
-Tema: fondo carbone, testo avorio, accento verde acido `#c9f24f` (luce, non
-segnalazione), identico a quello di home.paolinosound.com (`--accent`, `--accent-dim`
-`rgba(201, 242, 79, 0.16)`, hover `#d8ff66`, testo su accento `#101208`).
+Tema: sfondo e tipografia identici a home.paolinosound.com: fondo `#0a0a09`
+(sezioni alternate `#121211`), testo `#efece3`, accento verde acido `#c9f24f`
+(luce, non segnalazione; `--accent-dim` `rgba(201, 242, 79, 0.16)`, hover
+`#d8ff66`, testo su accento `#101208`). Font locali: Archivo per i testi,
+Instrument Serif per l'accento del titolo, IBM Plex Mono per etichette e note.
 
 ## Apertura locale
 
@@ -47,7 +50,7 @@ File pubblici: `index.html`, `styles.css`, `app.js`, `catalog.js`, `assets/`.
 Il JSON sorgente, lo script di aggiornamento, i report e `checks.mjs` possono restare
 nella copia di lavoro; non sono necessari alla pubblicazione.
 
-Gli URL locali usano il suffisso di versione `?v=4` (coerente su CSS e script) per
+Gli URL locali usano il suffisso di versione `?v=5` (coerente su CSS e script) per
 invalidare la cache: quando pubblichi una nuova versione del sito, incrementalo in modo
 uniforme in `index.html` e fai un ricaricamento completo. Per questa versione è
 importante copiare insieme `index.html`, `styles.css` e `app.js` (il player è ora
@@ -57,15 +60,15 @@ caricamento, nessun service worker.
 ## Struttura
 
 ```
-index.html      Pagina unica: header, intro, spotify mix (playlist), lavori, servizi, studio, contatti, social, footer, dialog player (flyer)
-styles.css      Tema: fondo carbone, avorio, accento verde acido; hero, griglia sempre 3 colonne, glow, flip 3D, reduced motion
+index.html      Pagina unica: header, intro, spotify mix (playlist), lavori, servizi, contatti, social, footer, dialog player (flyer)
+styles.css      Tema di home (sfondo #0a0a09, font Archivo/Serif/Mono), griglia sempre 3 colonne, glow, flip 3D, reduced motion
 app.js          Rendering catalogo, animazioni (volo/flip), player, accessibilità
 catalog.js      Dati pronti per il browser, incluso per l'apertura file://
 catalog.json    15 tracce (ID, titolo, artista, URI/URL Spotify, copertina locale/remota)
 sync-catalog.mjs Aggiorna catalog.js dopo una modifica al JSON sorgente
 checks.mjs      Controllo ripetibile completo (node checks.mjs)
 assets/covers/  15 copertine JPEG 640×640 (da overnight-pi/covers)
-assets/photos/  3 foto dello studio ottimizzate (1600px, q80; originali in paolocalderone_00/img)
+assets/fonts/   8 file woff2 (Archivo, Instrument Serif, IBM Plex Mono) da home.paolinosound.com
 ```
 
 Per aggiornare i brani modifica `catalog.json`, poi esegui una volta

@@ -5,7 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Paolo Calderone — Audio Engineering &amp; Production</title>
   <meta name="description" content="Paolo Calderone, audio engineer: mixing, mastering e produzione. Esplora la selezione di mix e apri il player di ogni brano su Spotify." />
-  <link rel="stylesheet" href="styles.css?v=4" />
+  <meta name="theme-color" content="#0a0a09" />
+  <link rel="preload" href="assets/fonts/archivo-800.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="styles.css?v=5" />
 </head>
 <body>
   <a class="skip-link" href="#lavori">Salta ai lavori</a>
@@ -16,7 +19,6 @@
       <nav class="site-nav" aria-label="Principale">
         <a href="#lavori">Lavori</a>
         <a href="#servizi">Servizi</a>
-        <a href="#studio">Studio</a>
         <a href="#contatti">Contatti</a>
       </nav>
     </div>
@@ -27,11 +29,11 @@
     <section class="intro" aria-labelledby="intro-title">
       <div class="container intro-inner">
         <p class="tagline reveal" style="--reveal-delay: 0ms">Audio engineering &amp; production</p>
-        <h1 id="intro-title" class="reveal" style="--reveal-delay: 110ms">Paolo Calderone</h1>
+        <h1 id="intro-title" class="reveal" style="--reveal-delay: 110ms">Paolo <span class="serif">Calderone</span></h1>
         <div class="intro-text">
           <p class="reveal" style="--reveal-delay: 230ms">Un brano prende forma anche nel rapporto fra i suoi elementi: la voce e gli strumenti, il ritmo e lo spazio, i dettagli e l'insieme. Mixing, mastering e produzione affrontano questi rapporti in momenti diversi, con un obiettivo comune: dare al progetto una direzione sonora coerente.</p>
           <p class="reveal" style="--reveal-delay: 350ms">In questo sito raccolgo una selezione di brani che ho mixato. Le copertine sono il punto di partenza per esplorare i lavori: scorri il catalogo, scegli un brano e apri il suo player per ascoltarlo su Spotify.</p>
-          <p class="reveal" style="--reveal-delay: 470ms">Più avanti trovi una descrizione delle attività di mixing, mastering e produzione, alcune immagini dello studio e i contatti per presentarmi il tuo progetto e le sue esigenze.</p>
+          <p class="reveal" style="--reveal-delay: 470ms">Più avanti trovi una descrizione delle attività di mixing, mastering e produzione e i contatti per presentarmi il tuo progetto e le sue esigenze.</p>
         </div>
         <a class="btn btn-accent reveal" style="--reveal-delay: 640ms" href="#lavori">Esplora i brani</a>
       </div>
@@ -81,19 +83,6 @@
             <p>La produzione mette in relazione l'idea musicale con le scelte che ne costruiscono la forma sonora. Struttura, scelta dei suoni, densità degli strumenti e rapporto fra voce e accompagnamento incidono sul modo in cui un brano comunica, prima ancora della rifinitura del mix.</p>
             <p>Il supporto creativo riguarda la coerenza fra queste scelte e la direzione del progetto: capire quali elementi hanno un ruolo essenziale, dove serve spazio e come si sviluppa il percorso fra le diverse sezioni. Le esigenze possono cambiare da un brano all'altro; il punto di partenza è la musica già presente e ciò che il progetto vuole esprimere.</p>
           </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="studio" class="section" aria-labelledby="studio-title">
-      <div class="container">
-        <div class="section-head">
-          <h2 id="studio-title" class="reveal">Studio</h2>
-        </div>
-        <div class="studio-grid">
-          <img class="reveal-img" style="--reveal-delay: 40ms" src="assets/photos/studio-frontale.jpg" alt="Vista dello studio" width="1600" height="1067" loading="lazy" />
-          <img class="reveal-img" style="--reveal-delay: 170ms" src="assets/photos/studio-postazione.jpg" alt="Postazione di lavoro in studio" width="1600" height="1067" loading="lazy" />
-          <img class="reveal-img" style="--reveal-delay: 300ms" src="assets/photos/studio-dettaglio.jpg" alt="Dettaglio dello studio" width="1600" height="1067" loading="lazy" />
         </div>
       </div>
     </section>
@@ -192,8 +181,8 @@
     </div>
   </dialog>
 
-  <!-- ?v=4: suffisso di versione coerente (cache busting) per HTML/CSS/JS. -->
-  <script src="catalog.js?v=4"></script>
-  <script src="app.js?v=4"></script>
+  <!-- ?v=5: suffisso di versione coerente (cache busting) per HTML/CSS/JS. -->
+  <script src="catalog.js?v=5"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>

@@ -18,7 +18,7 @@
  * gesture, focus reale e ascolto restano da verificare in un browser (REPORT.md).
  */
 
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
@@ -99,13 +99,16 @@ const html = read('index.html');
 check('nessuno script iframe-api/v1', !html.includes('iframe-api/v1'));
 check('nessun onSpotifyIframeApiReady', !html.includes('onSpotifyIframeApiReady'));
 check('dialog + overlay + flyer presenti', html.includes('id="player-panel"') && html.includes('id="panel-overlay"') && html.includes('id="flyer"'));
-check('suffisso versione ?v=4 coerente', (html.match(/\?v=4"/g) || []).length >= 3);
+check('suffisso versione ?v=5 coerente', (html.match(/\?v=5"/g) || []).length >= 3);
 check('hero: min-height vh + svh con fallback (CSS)', /min-height:\s*calc\(100vh - var\(--header-h\)\)/.test(read('styles.css')) && /min-height:\s*calc\(100svh - var\(--header-h\)\)/.test(read('styles.css')));
 check('hero: CTA «Esplora i brani» → #lavori', html.includes('Esplora i brani') && /href="#lavori"/.test(html));
 check('servizi: testi nuovi presenti', html.includes('costruisce il rapporto fra le tracce') && html.includes('riguarda il brano nel suo insieme') && html.includes('mette in relazione l\'idea musicale'));
-check('nessun fatto inventato nei servizi', !/perfezione|qualità garantita|suono unico|plugin|analogico|Atmos|stem/i.test(html.split('id="servizi"')[1].split('id="studio"')[0] || ''));
+check('nessun fatto inventato nei servizi', !/perfezione|qualità garantita|suono unico|plugin|analogico|Atmos|stem/i.test(html.split('id="servizi"')[1].split('id="contatti"')[0] || ''));
 check('form: endpoint e campi invariati', html.includes('https://formsubmit.co/7145fbdca360684588535df351585d7d') && html.includes('name="Nome"') && html.includes('name="Email"') && html.includes('name="Servizio"') && html.includes('name="Messaggio"') && html.includes('_subject'));
 check('social invariati', html.includes('https://www.instagram.com/paolinosound') && html.includes('https://www.youtube.com/@paolocalderone4685') && html.includes('https://open.spotify.com/playlist/44DcriEfc8xLOe1DLFdzKX'));
+check('nessuna sezione studio né sorgenti immagini', !html.includes('id="studio"') && !html.includes('#studio') && !html.includes('assets/photos/') && !existsSync(path.join(dir, 'assets', 'photos')));
+check('preload dei font di home', html.includes('assets/fonts/archivo-800.woff2') && html.includes('assets/fonts/instrument-serif-italic.woff2'));
+check('h1 con accento serif come home', /<h1[^>]*>Paolo <span class="serif">Calderone<\/span><\/h1>/.test(html));
 
 section('Spotify Mix');
 
@@ -116,6 +119,9 @@ section('styles.css');
 
 const css = read('styles.css');
 check('accento verde acido #c9f24f', css.includes('--accent: #c9f24f'));
+check('sfondo/testo di home (#0a0a09, #121211, #efece3)', css.includes('--bg: #0a0a09') && css.includes('--bg-alt: #121211') && css.includes('--text: #efece3'));
+check('font di home (Archivo / Instrument Serif / IBM Plex Mono)', css.includes('@font-face') && css.includes('--font: "Archivo"') && css.includes('--font-serif: "Instrument Serif"') && css.includes('--font-mono: "IBM Plex Mono"'));
+check('file font locali presenti', ['archivo-400', 'archivo-500', 'archivo-700', 'archivo-800', 'instrument-serif-400', 'instrument-serif-italic', 'plex-mono-400', 'plex-mono-500'].every((f) => existsSync(path.join(dir, 'assets', 'fonts', `${f}.woff2`))));
 check('glow dietro copertina (hover: hover) and (pointer: fine)', /@media \(hover: hover\) and \(pointer: fine\)/.test(css) && css.includes('.track-glow'));
 check('glow separato dalla rotazione 3D (sibling, non figlio del contenitore che ritaglia)', !css.includes('.track-cover-box') && /\.track-cover\s*\{[^}]*position:\s*absolute/s.test(css));
 check('desktop: 3 colonne minmax(0,1fr)', /works-grid[^}]*repeat\(3,\s*minmax\(0,\s*1fr\)\)/s.test(css));
@@ -132,11 +138,8 @@ check('durate/easing come variabili', css.includes('--dur-flip') && css.includes
 check('reveal gated su html.js-anim', css.includes('html.js-anim .reveal'));
 check('reduced motion: reveal visibile, transizioni azzerate', /prefers-reduced-motion: reduce[\s\S]*?html\.js-anim \.reveal[^{]*\{[^}]*opacity:\s*1/s.test(css));
 check('nessuna transform sulle card (hover)', !/\.track-card:hover\s*\{[^}]*transform/s.test(css));
-check('reveal immagini scale+rise (.reveal-img)', css.includes('html.js-anim .reveal-img'));
-check('reveal-img visibile in reduced motion', /prefers-reduced-motion: reduce[\s\S]*?html\.js-anim \.reveal-img[\s\S]*?opacity:\s*1/s.test(css));
 check('intro: testo per testo (tagline/h1/p/CTA)', html.includes('tagline reveal') && (html.match(/<p class="reveal"/g) || []).length >= 3 && html.includes('class="btn btn-accent reveal"'));
 check('servizi: card sfalsate', (html.match(/<article class="service reveal" style="--reveal-delay/g) || []).length >= 3);
-check('studio: immagini sfalsate', (html.match(/class="reveal-img" style="--reveal-delay/g) || []).length >= 3);
 check('social: ogni link animato', (html.match(/<li class="reveal" style="--reveal-delay/g) || []).length >= 3);
 check('footer animato', html.includes('<p class="reveal">&copy;'));
 

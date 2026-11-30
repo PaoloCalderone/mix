@@ -1,5 +1,17 @@
 # STATUS — sito Paolo Calderone
 
+## Stato attuale (30 novembre 2026)
+
+- Sfondo e tipografia allineati a `home/`: `--bg: #0a0a09`, `--bg-alt: #121211`,
+  `--text: #efece3`; font locali Archivo / Instrument Serif / IBM Plex Mono in
+  `assets/fonts/`, con preload in `index.html` e suffisso `?v=5`.
+- Sezione **Studio** rimossa del tutto: link nella nav, sezione HTML, regole CSS,
+  gestione di `.reveal-img` in `app.js`, controlli in `checks.mjs` e le tre foto in
+  `assets/photos/` (cancellate anche dal repository GitHub).
+- Verifica: `node checks.mjs` → **119 PASS, 0 FAIL**.
+
+Le note qui sotto sono lo storico delle sessioni precedenti.
+
 Sessione: overnight-pi. Direttiva: PROMPT.md, SPEC.md, content.json, CHECKLIST.md.
 
 | Fase | Descrizione | Stato |
@@ -22,12 +34,12 @@ Sessione: overnight-pi. Direttiva: PROMPT.md, SPEC.md, content.json, CHECKLIST.m
 
 ## File creati (fase 2)
 
-- `index.html` — struttura completa: header, intro compatta, griglia lavori, servizi, studio, contatti (FormSubmit identico all'originale), footer, `<dialog>` player, bootstrap API Spotify in `<head>`.
+- `index.html` — struttura completa: header, intro compatta, griglia lavori, servizi, studio (poi rimosso), contatti (FormSubmit identico all'originale), footer, `<dialog>` player, bootstrap API Spotify in `<head>`.
 - `styles.css` — direzione SPEC: carbone/avorio/verde acido, griglia 4/3/2, stati hover/selezione/riproduzione, focus visibile, `prefers-reduced-motion`.
 - `app.js` — rendering catalogo, selezione per ID, player unico (iFrame API + fallback iframe), dialog con focus/Escape, stati onesti.
 - `catalog.json` — 15 tracce da `overnight-pi/catalog.json`, `localArtwork` rimappato in `assets/covers/`.
 - `assets/covers/` — 15 JPEG 640×640 copiati da `overnight-pi/covers/`.
-- `assets/photos/` — 3 foto ottimizzate (1600px, q80) da `paolocalderone_00/img/`, originali intatti.
+- `assets/photos/` — 3 foto ottimizzate (1600px, q80) da `paolocalderone_00/img/`, originali intatti (directory poi rimossa).
 - `STATUS.md` — questo file.
 
 ## Note fase 3
