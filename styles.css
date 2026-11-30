@@ -825,17 +825,7 @@ h2 { color: var(--accent); }
 }
 
 @media (max-width: 559px) {
-  /* playlist: tutta la larghezza del telefono e più alta, così la lista
-     riempie l'area invece di lasciare spazio vuoto sotto il player */
-  .spotify-embed {
-    max-width: none;
-    margin-left: -24px;
-    margin-right: -24px;
-    border-left: 0;
-    border-right: 0;
-    border-radius: 0;
-  }
-  .spotify-embed iframe { height: min(72vh, 480px); min-height: 380px; }
+  /* playlist: centrata; lo zoom per farla stare tutta è applicato da JS */
 
   .works-grid { gap: 9px; }
   .track-glow { inset: -7px; filter: blur(7px); }
@@ -844,6 +834,9 @@ h2 { color: var(--accent); }
   .intro-text { gap: 12px; margin-bottom: 24px; }
 
   .back-head { top: 6px; right: 6px; }
+}
+
+/* ---------- Ingressi allo scroll (solo se JS + observer disponibili) ---------- */
 
 html.js-anim .reveal {
   opacity: 0;

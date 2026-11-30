@@ -99,7 +99,7 @@ const html = read('index.html');
 check('nessuno script iframe-api/v1', !html.includes('iframe-api/v1'));
 check('nessun onSpotifyIframeApiReady', !html.includes('onSpotifyIframeApiReady'));
 check('dialog + overlay + flyer presenti', html.includes('id="player-panel"') && html.includes('id="panel-overlay"') && html.includes('id="flyer"'));
-check('suffisso versione ?v=12 coerente', (html.match(/\?v=12"/g) || []).length >= 3);
+check('suffisso versione ?v=13 coerente', (html.match(/\?v=13"/g) || []).length >= 3);
 check('canvas delle linee di fondo presente', /<canvas class="bg-wave" aria-hidden="true"><\/canvas>/.test(html));
 check('hero: min-height vh + svh con fallback (CSS)', /min-height:\s*calc\(100vh - var\(--header-h\)\)/.test(read('styles.css')) && /min-height:\s*calc\(100svh - var\(--header-h\)\)/.test(read('styles.css')));
 check('hero: CTA «Esplora i brani» → #lavori', html.includes('Esplora i brani') && /href="#lavori"/.test(html));
@@ -138,7 +138,7 @@ check('scheda quadrata (aspect-ratio) + contain', /\.track-card\s*\{[^}]*aspect-
 check('flyer: backface-visibility + preserve-3d', css.includes('backface-visibility') && css.includes('preserve-3d'));
 check('flyer: il player riempie tutta la finestra (senza altezze fisse)', /\.embed-wrap\s*\{[^}]*flex:\s*1 1 auto[^}]*height:\s*100%/s.test(css) && !/\.embed-wrap\s*\{[^}]*height:\s*352px/s.test(css));
 check('retro flyer: solo player visibile (testi nascosti)', /\.flyer-back \.back-title,[\s\S]*?display:\s*none/s.test(css));
-check('playlist mobile: tutta larghezza e più alta', /max-width:\s*559px[\s\S]*?\.spotify-embed\s*\{[^}]*max-width:\s*none[\s\S]*?\.spotify-embed iframe\s*\{[^}]*min-height:\s*380px/s.test(css));
+check('playlist: centrata e scalata per stare tutta (fitSpotifyEmbed)', appSrc.includes('fitSpotifyEmbed') && /margin:\s*0 auto/.test(css));
 check('scheda: retro solo player, nessuna meta', appSrc.includes('back.append(preview)') && !appSrc.includes('track-back-meta'));
 check('flyer: rettangolo orizzontale leggibile', /Math\.max\(240, Math\.round\(width \* 0\.62\)\)/.test(appSrc));
 check('card: player a tutta l\'altezza della scheda', /\.track-preview iframe\s*\{[^}]*width:\s*100% !important[^}]*height:\s*100% !important/s.test(css));

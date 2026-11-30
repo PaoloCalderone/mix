@@ -44,6 +44,19 @@
   syncHeaderHeight();
   window.addEventListener('resize', syncHeaderHeight);
 
+  /* ---------- Playlist Spotify: zoom per farla stare tutta e centrata ---------- */
+  const spotifyEmbed = $('.spotify-embed');
+  function fitSpotifyEmbed() {
+    if (!spotifyEmbed) return;
+    if (window.innerWidth < 560) {
+      spotifyEmbed.style.zoom = String(Math.min(1, window.innerWidth / 760));
+    } else {
+      spotifyEmbed.style.zoom = '';
+    }
+  }
+  fitSpotifyEmbed();
+  window.addEventListener('resize', fitSpotifyEmbed);
+
   /* ---------- Footer: anno corrente ---------- */
   const yearEl = $('#year');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());

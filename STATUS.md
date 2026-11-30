@@ -5,7 +5,7 @@
 - Player affidabile con iframe diretto `/embed/track/ID` (nessuna API): il retro della
   copertina e del flyer mostrano solo il player, che riempie tutta l'area (inclusa
   l'altezza della scheda). La finestra più grande si apre al clic sulla copertina.
-  `?v=12`.
+  `?v=13`.
 - Flyer: retro con **solo il player Spotify** a tutta la finestra rettangolare
   (senza titolo/artista/credito/stato/link; resta un piccolo pulsante Chiudi),
   rettangolo orizzontale calcolato per restare leggibile; preview delle card senza
