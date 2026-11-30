@@ -99,7 +99,7 @@ const html = read('index.html');
 check('nessuno script iframe-api/v1', !html.includes('iframe-api/v1'));
 check('nessun onSpotifyIframeApiReady', !html.includes('onSpotifyIframeApiReady'));
 check('dialog + overlay + flyer presenti', html.includes('id="player-panel"') && html.includes('id="panel-overlay"') && html.includes('id="flyer"'));
-check('suffisso versione ?v=10 coerente', (html.match(/\?v=10"/g) || []).length >= 3);
+check('suffisso versione ?v=11 coerente', (html.match(/\?v=11"/g) || []).length >= 3);
 check('canvas delle linee di fondo presente', /<canvas class="bg-wave" aria-hidden="true"><\/canvas>/.test(html));
 check('hero: min-height vh + svh con fallback (CSS)', /min-height:\s*calc\(100vh - var\(--header-h\)\)/.test(read('styles.css')) && /min-height:\s*calc\(100svh - var\(--header-h\)\)/.test(read('styles.css')));
 check('hero: CTA «Esplora i brani» → #lavori', html.includes('Esplora i brani') && /href="#lavori"/.test(html));
@@ -142,8 +142,6 @@ check('playlist mobile: tutta larghezza e più alta', /max-width:\s*559px[\s\S]*
 check('scheda: retro solo player, nessuna meta', appSrc.includes('back.append(preview)') && !appSrc.includes('track-back-meta'));
 check('flyer: rettangolo orizzontale leggibile', /Math\.max\(240, Math\.round\(width \* 0\.62\)\)/.test(appSrc));
 check('card: player a tutta l\'altezza della scheda', /\.track-preview iframe\s*\{[^}]*width:\s*100% !important[^}]*height:\s*100% !important/s.test(css));
-check('play reale → finestra centrata sopra il sito', css.includes('html.player-fullscreen') && css.includes('.player-fs-overlay') && /translate\(-50%, -50%\)/.test(css));
-check('API Spotify per rilevare playback_started', appSrc.includes('iframe-api/v1') && appSrc.includes('playback_started') && appSrc.includes('playback_update'));
 check('[hidden] !important presente', /hidden\]\s*\{\s*display:\s*none\s*!important/s.test(css));
 check('durate/easing come variabili', css.includes('--dur-flip') && css.includes('--dur-fast') && css.includes('--dur-med'));
 check('reveal gated su html.js-anim', css.includes('html.js-anim .reveal'));
@@ -593,22 +591,6 @@ const close = () => closeBtn.click();
   b.querySelector('.track-card').dispatchEvent({ type: 'pointerleave' });
 }
 
-/* --- Play reale → schermo intero; il clic fuori chiude e ferma l'audio --- */
-{
-  const li = cardById.get(tracks[0].id);
-  const preview = li.querySelector('.track-preview');
-  const nIframes = () => preview.children.filter((c) => c.tagName === 'IFRAME').length;
-  win.matchMedia = () => ({ matches: true, addEventListener: () => {} });
-  li.querySelector('.track-card').dispatchEvent({ type: 'pointerenter' });
-  await new Promise((r) => setTimeout(r, 250));
-  check('preview: player a tutta la scheda (iframe presente)', nIframes() === 1, `n=${nIframes()}`);
-  li._simulatePlay();
-  const overlay = doc.querySelector('#player-fs-overlay');
-  check('play reale: fullscreen con overlay', doc.documentElement.classList.contains('player-fullscreen') && li.classList.contains('is-fullscreen') && !!overlay);
-  overlay.dispatchEvent({ type: 'click' });
-  check('clic fuori: fullscreen chiuso e audio rimosso', !doc.documentElement.classList.contains('player-fullscreen') && !li.classList.contains('is-fullscreen') && !doc.querySelector('#player-fs-overlay') && nIframes() === 0);
-}
-
 /* --- 15 selezioni: iframe, info, stato, focus, spazio riservato --- */
 for (const t of tracks) {
   if (dialog.open) {
@@ -647,17 +629,6 @@ for (const t of tracks) {
     win._scrollCalls.some((c) => c[1] === 250);
   check(`chiusura ${t.id}: audio fermo, focus e scroll restituiti`, closedOk, `state=${test.getState()} focus=${doc.activeElement && doc.activeElement.className}`);
   win.scrollY = 250; // per il ciclo successivo: il lock deve salvare e ripristinare 250
-}
-
-/* --- Anche il flyer passa a schermo intero quando parte la riproduzione --- */
-{
-  select(tracks[0].id);
-  await settle(doc);
-  test.simulateFlyerPlay();
-  check('flyer: play reale → schermo intero', doc.documentElement.classList.contains('player-fullscreen') && flyer.classList.contains('is-fullscreen'));
-  close();
-  await settle(doc);
-  check('flyer: chiusura ripristina schermo e audio', !doc.documentElement.classList.contains('player-fullscreen') && !flyer.classList.contains('is-fullscreen') && liveIframes().length === 0);
 }
 
 check('nessuna scheda marcata come selezionata (segnalazione rimossa)', grid.querySelectorAll('.is-selected').length === 0);

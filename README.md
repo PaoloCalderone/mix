@@ -52,7 +52,7 @@ File pubblici: `index.html`, `styles.css`, `app.js`, `catalog.js`, `assets/`.
 Il JSON sorgente, lo script di aggiornamento, i report e `checks.mjs` possono restare
 nella copia di lavoro; non sono necessari alla pubblicazione.
 
-Gli URL locali usano il suffisso di versione `?v=10` (coerente su CSS e script) per
+Gli URL locali usano il suffisso di versione `?v=11` (coerente su CSS e script) per
 invalidare la cache: quando pubblichi una nuova versione del sito, incrementalo in modo
 uniforme in `index.html` e fai un ricaricamento completo. Per questa versione è
 importante copiare insieme `index.html`, `styles.css` e `app.js` (il player è ora
@@ -85,15 +85,15 @@ il sito già pronto funziona senza Node e senza Python.
   compie un mezzo giro: sul retro c'è **solo il player Spotify**, che occupa tutta
   la finestra rettangolare del flyer, ridimensionato per restare leggibile con tutti
   i controlli cliccabili. L'unico elemento non-Spotify è il piccolo pulsante Chiudi.
-- Il player è sempre il **singolo brano** `spotify:track:ID`: usa l'IFrame API
-  ufficiale (`playback_started` / `playback_update`) per sapere quando parte la
-  riproduzione, con ripiego sull'iframe diretto `/embed/track/ID` se l'API non è
-  disponibile. Nessun avvio automatico, nessun `/embed/playlist/`.
-- **Play reale → finestra più grande centrata**: quando il brano parte (sia dalla preview della
-  copertina sia dal flyer), il player passa a un modale che copre il viewport tranne
-  una cornice cliccabile; l'audio continua finché non si clicca fuori dal player
-  (o Escape). In quel momento il player viene distrutto e l'audio si ferma.
-  Sulla copertina il player occupa tutta la scheda, anche in verticale.
+- Il player è sempre l'iframe ufficiale del **singolo brano**
+  `https://open.spotify.com/embed/track/ID`, creato a ogni selezione e rimosso a ogni
+  chiusura (mai duplicato; l'audio precedente cessa). Nessun avvio automatico, nessun
+  `/embed/playlist/`.
+- Al clic su una copertina vola al centro e si gira: sul retro c'è **solo il player
+  Spotify**, che occupa tutta la finestra rettangolare del flyer, ridimensionato per
+  restare leggibile con tutti i controlli cliccabili. L'unico elemento non-Spotify è
+  il piccolo pulsante Chiudi. La scheda mostra solo il player (a tutta altezza) al
+  passaggio del puntatore; una sola preview alla volta.
 - L'ID Spotify (validato come stringa di 22 caratteri alfanumerici) determina iframe,
   link «Apri su Spotify», copertina, titolo e artista del pannello: cambiare
   copertina cambia davvero l'entità caricata.

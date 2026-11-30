@@ -807,57 +807,6 @@ h2 { color: var(--accent); }
   display: block;
 }
 
-/* ---------- Riproduzione a schermo intero ---------- */
-
-/* una cornice di 16px resta cliccabile: è il «fuori dal player» che chiude */
-.player-fs-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 1000;
-  background: rgba(4, 5, 4, 0.92);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-}
-
-html.player-fullscreen .track.is-fullscreen .track-glow { display: none; }
-html.player-fullscreen .track.is-fullscreen .track-front { display: none; }
-html.player-fullscreen .track.is-fullscreen .track-card,
-html.player-fullscreen .track.is-fullscreen .track-flipper,
-html.player-fullscreen .track.is-fullscreen .track-face {
-  perspective: none !important;
-  transform: none !important;
-  transform-style: flat !important;
-  -webkit-transform-style: flat !important;
-  backface-visibility: visible !important;
-  -webkit-backface-visibility: visible !important;
-  transition: none !important;
-  box-shadow: none !important;
-  overflow: visible !important;
-}
-/* al Play: finestra più grande, centrata sopra il sito (non a tutto schermo) */
-html.player-fullscreen .track.is-fullscreen .track-preview {
-  position: fixed;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  z-index: 1001;
-  width: min(720px, 84vw);
-  height: min(460px, 62vh);
-  border-radius: 12px;
-  overflow: hidden;
-  inset: auto;
-}
-html.player-fullscreen .flyer.is-fullscreen {
-  left: 50% !important;
-  top: 50% !important;
-  transform: translate(-50%, -50%) !important;
-  width: min(720px, 84vw) !important;
-  height: min(460px, 62vh) !important;
-  z-index: 1001;
-}
-html.player-fullscreen .flyer.is-fullscreen .flyer-inner { transform: rotateY(180deg) !important; }
-html.player-fullscreen .flyer.is-fullscreen .flyer-face { border-radius: 12px; }
-
 /* ---------- Tablet / telefono ---------- */
 
 @media (max-width: 959px) {
@@ -894,17 +843,6 @@ html.player-fullscreen .flyer.is-fullscreen .flyer-face { border-radius: 12px; }
   .intro-text { gap: 12px; margin-bottom: 24px; }
 
   .back-head { top: 6px; right: 6px; }
-  html.player-fullscreen .track.is-fullscreen .track-preview {
-    width: min(92vw, 720px);
-    height: min(58vh, 460px);
-  }
-  html.player-fullscreen .flyer.is-fullscreen {
-    width: min(92vw, 720px) !important;
-    height: min(58vh, 460px) !important;
-  }
-}
-
-/* ---------- Ingressi allo scroll (solo se JS + observer disponibili) ---------- */
 
 html.js-anim .reveal {
   opacity: 0;
