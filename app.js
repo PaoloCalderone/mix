@@ -308,11 +308,36 @@
         if (!previewAllowed()) return;
         if (activePreviewCleanup !== removePreview) return;
 
-        // API ufficiale: intercetta il Play reale e apre lo schermo intero.
+        // API ufficiale: intercetta il Play reale e apre la finestra grande.
         previewPlayer = createApiPlayer(preview, track, () => {
           promoteToFullscreen(li, removePreview, 'preview');
         });
-        if (previewPlayer) return; // il frame arriva dal callback dell'API
+        if (previewPlayer) {
+          // Se l'API non produce un iframe in tempo, ricado sull'iframe diretto
+          // (niente schermo nero sul retro della copertina).
+          const apiPlayer = previewPlayer;
+          setTimeout(() => {
+            if (apiPlayer.dead || previewPlayer !== apiPlayer) return;
+            if (previewIframe) return;
+            const frame = apiPlayer.frame || preview.querySelector('iframe');
+            if (frame) {
+              previewIframe = frame;
+              return;
+            }
+            apiPlayer.destroy();
+            if (previewPlayer === apiPlayer) previewPlayer = null;
+            const f = document.createElement('iframe');
+            f.src = EMBED_TRACK_BASE + track.id;
+            f.title = `Player Spotify: ${track.title} — ${track.artist}`;
+            f.loading = 'eager';
+            f.allow = 'autoplay; fullscreen; encrypted-media; picture-in-picture';
+            f.style.width = '100%';
+            f.style.height = '100%';
+            preview.append(f);
+            previewIframe = f;
+          }, 400);
+          return;
+        }
 
         // Fallback senza API: iframe diretto a tutta la scheda.
         const f = document.createElement('iframe');
@@ -466,7 +491,28 @@
     activeApiPlayer = createApiPlayer(embedMount, track, () => {
       promoteToFullscreen(flyer, closePlayer, 'flyer');
     });
-    if (activeApiPlayer) return null;
+    if (activeApiPlayer) {
+      const apiPlayer = activeApiPlayer;
+      setTimeout(() => {
+        if (apiPlayer.dead || activeApiPlayer !== apiPlayer) return;
+        // se non è arrivato nessun iframe, ricado sull'iframe diretto
+        if (embedMount.children.filter((c) => c.tagName === 'IFRAME').length === 0) {
+          apiPlayer.destroy();
+          if (activeApiPlayer === apiPlayer) activeApiPlayer = null;
+          const f = document.createElement('iframe');
+          f.src = EMBED_TRACK_BASE + track.id;
+          f.title = `Player Spotify: ${track.title} — ${track.artist}`;
+          f.allow = 'autoplay; fullscreen; encrypted-media; picture-in-picture';
+          f.loading = 'eager';
+          f.dataset.trackId = track.id;
+          f.setAttribute('width', '100%');
+          f.setAttribute('height', '100%');
+          embedMount.append(f);
+          activeIframe = f;
+        }
+      }, 400);
+      return null;
+    }
 
     const f = document.createElement('iframe');
     f.src = EMBED_TRACK_BASE + track.id;

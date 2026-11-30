@@ -801,8 +801,8 @@ h2 { color: var(--accent); }
   background: #121212;
 }
 .embed-wrap iframe {
-  width: 100%;
-  height: 100%;
+  width: 100% !important;
+  height: 100% !important;
   border: 0;
   display: block;
 }
