@@ -52,7 +52,7 @@ File pubblici: `index.html`, `styles.css`, `app.js`, `catalog.js`, `assets/`.
 Il JSON sorgente, lo script di aggiornamento, i report e `checks.mjs` possono restare
 nella copia di lavoro; non sono necessari alla pubblicazione.
 
-Gli URL locali usano il suffisso di versione `?v=11` (coerente su CSS e script) per
+Gli URL locali usano il suffisso di versione `?v=12` (coerente su CSS e script) per
 invalidare la cache: quando pubblichi una nuova versione del sito, incrementalo in modo
 uniforme in `index.html` e fai un ricaricamento completo. Per questa versione è
 importante copiare insieme `index.html`, `styles.css` e `app.js` (il player è ora
