@@ -48,7 +48,7 @@ impostazioni esistenti del tuo Caddyfile. Non occorre `reverse_proxy` verso Pyth
 La configurazione qui è documentazione: non è stata applicata al tuo server.
 Riferimento: https://caddyserver.com/docs/quick-starts/static-files
 
-File pubblici: `index.html`, `styles.css`, `app.js`, `catalog.js`, `assets/`.
+File pubblici: `index.html`, `styles.css`, `app.js`, `catalog.js`, `assets/`, `privacy.html`, `privacy.it.html`.
 Il JSON sorgente, lo script di aggiornamento, i report e `checks.mjs` possono restare
 nella copia di lavoro; non sono necessari alla pubblicazione.
 
