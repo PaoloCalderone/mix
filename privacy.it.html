@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Informativa privacy — Paolo Calderone (Mix)</title>
+<meta name="description" content="Informativa privacy per mix.paolinosound.com.">
+<meta name="theme-color" content="#0a0a09">
+<link rel="preload" href="assets/fonts/archivo-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css?v=14">
+<style>
+  :root { --bg:#0a0a09; --bg-alt:#121211; --bg-raised:#1a1d1a; --text:#efece3; --text-dim:rgba(239,236,227,.52); --accent:#c9f24f; --accent-ink:#101208; --accent-dim:rgba(201,242,79,.16); --line:rgba(239,236,227,.13); --font:"Archivo","Helvetica Neue",Arial,sans-serif; --font-mono:"IBM Plex Mono",ui-monospace,monospace; --font-serif:"Instrument Serif",Georgia,serif; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:var(--font); font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased; }
+  ::selection { background:var(--accent); color:var(--accent-ink); }
+  a { color:inherit; }
+  a:hover { color:var(--accent); }
+  :focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+  .wrap { max-width:900px; margin:0 auto; padding:0 24px; position:relative; z-index:1; }
+  header.top { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:1.6rem 0; border-bottom:1px solid var(--line); flex-wrap:wrap; }
+  .brand { font-family:var(--font-mono); font-size:.82rem; letter-spacing:.12em; text-transform:uppercase; font-weight:700; }
+  .brand:hover { color:var(--accent); }
+  .lang { font-family:var(--font-mono); font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--text-dim); display:flex; gap:1rem; }
+  .lang a[aria-current="page"] { color:var(--accent); }
+  .hero { padding:4.5rem 0 2.5rem; border-bottom:1px solid var(--line); }
+  .kicker { font-family:var(--font-mono); font-size:.72rem; letter-spacing:.16em; text-transform:uppercase; color:var(--accent); }
+  h1 { font-size:clamp(2.6rem,6vw,4.5rem); line-height:.98; letter-spacing:-.055em; margin:1.1rem 0 1rem; font-weight:800; }
+  h1 em { font-family:var(--font-serif); font-style:italic; font-weight:400; }
+  .lede { color:var(--text-dim); max-width:62ch; font-size:1.05rem; }
+  .meta { font-family:var(--font-mono); font-size:.72rem; letter-spacing:.08em; color:rgba(239,236,227,.34); margin-top:1.4rem; text-transform:uppercase; }
+  .toc { display:flex; flex-wrap:wrap; gap:.5rem 1.1rem; padding:1.6rem 0; border-bottom:1px solid var(--line); }
+  .toc a { font-family:var(--font-mono); font-size:.7rem; letter-spacing:.1em; text-transform:uppercase; color:var(--text-dim); }
+  main { padding-bottom:4rem; }
+  section { padding:2.6rem 0; border-bottom:1px solid var(--line); scroll-margin-top:2rem; }
+  section:last-child { border-bottom:0; }
+  .num { font-family:var(--font-mono); font-size:.72rem; letter-spacing:.12em; color:var(--accent); }
+  h2 { font-size:clamp(1.3rem,2.5vw,1.75rem); letter-spacing:-.03em; margin:.35rem 0 1rem; font-weight:700; }
+  h3 { font-size:1rem; margin:1.6rem 0 .5rem; font-weight:700; }
+  p, li { color:rgba(239,236,227,.82); }
+  ul { padding-left:1.2rem; margin:.6rem 0; }
+  li { margin:.35rem 0; }
+  li::marker { color:var(--accent); }
+  .card { background:var(--bg-alt); border:1px solid var(--line); border-radius:10px; padding:1.1rem 1.3rem; margin:1rem 0; }
+  .card strong { color:var(--text); }
+  .tag { font-family:var(--font-mono); font-size:.68rem; letter-spacing:.1em; text-transform:uppercase; color:rgba(239,236,227,.34); display:block; margin-bottom:.3rem; }
+  table { width:100%; border-collapse:collapse; margin:1rem 0; font-size:.92rem; }
+  th, td { text-align:left; vertical-align:top; padding:.7rem .8rem; border-bottom:1px solid var(--line); }
+  th { font-family:var(--font-mono); font-size:.68rem; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); font-weight:500; }
+  footer { border-top:1px solid var(--line); padding:2rem 0 3rem; color:rgba(239,236,227,.34); font-family:var(--font-mono); font-size:.72rem; letter-spacing:.06em; display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="index.html">Paolo Calderone — Privacy</a>
+    <nav class="lang" aria-label="Lingua">
+      <a href="privacy.html">EN</a>
+      <a href="privacy.it.html" aria-current="page">IT</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <p class="kicker">Privacy / mix.paolinosound.com</p>
+    <h1>Informativa <em>privacy.</em></h1>
+    <p class="lede">Questa informativa spiega come tratto i dati personali che invii tramite il modulo di contatto di questo sito. Il modulo ha una sola finalità: permetterti di chiedermi un mix, un master o un progetto di produzione.</p>
+    <p class="meta">Versione 1.0 · Effettiva dal 1 dicembre 2026</p>
+  </div>
+
+  <nav class="toc" aria-label="Sezioni">
+    <a href="#controller">01 Titolare</a>
+    <a href="#data">02 Dati</a>
+    <a href="#basis">03 Base giuridica</a>
+    <a href="#recipients">04 Destinatari</a>
+    <a href="#retention">05 Conservazione</a>
+    <a href="#rights">06 Diritti</a>
+    <a href="#cookies">07 Cookie</a>
+    <a href="#contact">08 Contatto</a>
+  </nav>
+
+  <main>
+    <section id="controller">
+      <span class="num">01 / TITOLARE</span>
+      <h2>Chi è responsabile</h2>
+      <div class="card">
+        <span class="tag">Titolare del trattamento</span>
+        <p><strong>Paolo Calderone</strong>, persona fisica residente in Italia.<br>
+        Via Conegliano 28, 31053 Pieve di Soligo (TV), Italia.<br>
+        <a href="mailto:privacy@paolinosound.com">privacy@paolinosound.com</a></p>
+      </div>
+      <p>Non ho nominato un responsabile della protezione dei dati (DPO). Per qualsiasi domanda sulla privacy, scrivi all'indirizzo sopra.</p>
+    </section>
+
+    <section id="data">
+      <span class="num">02 / DATI</span>
+      <h2>Quali dati raccolgo</h2>
+      <h3>Quando usi il modulo di contatto</h3>
+      <ul>
+        <li>il tuo nome o nome della band;</li>
+        <li>il tuo indirizzo email;</li>
+        <li>il servizio che selezioni (mixing, mastering o produzione);</li>
+        <li>la descrizione del progetto in testo libero;</li>
+        <li>data e ora dell'invio.</li>
+      </ul>
+      <h3>Quando visiti il sito</h3>
+      <ul>
+        <li>dati tecnici necessari per erogare e proteggere la pagina: indirizzo IP, tipo di browser, pagina richiesta e timestamp, elaborati da Cloudflare.</li>
+      </ul>
+      <p>Non raccolgo dati di pagamento, file audio, categorie particolari di dati personali o iscrizioni a newsletter tramite questo sito. Non acquisto, noleggio o estraggo (scrape) dati di contatto.</p>
+    </section>
+
+    <section id="basis">
+      <span class="num">03 / BASE GIURIDICA</span>
+      <h2>Perché li uso</h2>
+      <ul>
+        <li><strong>Richieste di contatto:</strong> legittimo interesse a risponderti (art. 6.1.f GDPR) oppure misure prese su tua richiesta prima di un contratto (art. 6.1.b).</li>
+        <li><strong>Hosting e sicurezza:</strong> legittimo interesse a mantenere il sito disponibile e sicuro (art. 6.1.f).</li>
+        <li><strong>Adempimenti legali e difesa di diritti:</strong> obbligo legale (art. 6.1.c) o legittimo interesse (art. 6.1.f).</li>
+      </ul>
+      <p>Il modulo non viene usato per marketing. La casella di controllo nel modulo è una presa visione di questa informativa, non una richiesta di consenso marketing. Se in futuro aggiungerò una newsletter o una lista d'attesa, chiederò un consenso separato e specifico e aggiornerò questa informativa.</p>
+    </section>
+
+    <section id="recipients">
+      <span class="num">04 / DESTINATARI</span>
+      <h2>Chi li riceve</h2>
+      <table>
+        <thead><tr><th>Fornitore</th><th>Ruolo</th><th>Ubicazione e garanzie</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>FormSubmit</strong></td>
+            <td>Backend del modulo: riceve l'invio, filtra gli abusi e inoltra il messaggio alla mia casella email. Per i dati dell'invio, FormSubmit agisce come mio responsabile del trattamento (processor).</td>
+            <td>Servizio con sede negli USA. Elabora un hash salato dell'IP, user agent, pagina di provenienza e paese approssimativo, secondo i propri termini. Vedi le <a href="https://formsubmit.co/privacy.pdf" target="_blank" rel="noopener">condizioni privacy di FormSubmit</a>. I dati possono essere elaborati negli USA; il trasferimento si basa sulle garanzie del fornitore.</td>
+          </tr>
+          <tr>
+            <td><strong>Cloudflare, Inc.</strong></td>
+            <td>DNS, hosting statico, CDN e sicurezza</td>
+            <td>Rete globale nell'ambito del DPA cliente di Cloudflare, delle Clausole Contrattuali Standard e dell'EU-US Data Privacy Framework ove applicabile.</td>
+          </tr>
+          <tr>
+            <td><strong>Google (Gmail)</strong></td>
+            <td>La casella che riceve il messaggio inoltrato</td>
+            <td>Un account Gmail consumer. Google può elaborare dati negli USA e globalmente secondo i propri termini e la propria informativa; a un account personale non si applica un DPA separato.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>Posso anche comunicare i dati se richiesto dalla legge, per proteggere diritti o sicurezza, o in relazione a un reclamo legale. Non vendo né affitto dati personali e non li condivido per pubblicità.</p>
+      <p><strong>Trasferimenti extra-UE.</strong> FormSubmit e Google possono elaborare dati negli USA; Cloudflare può elaborare dati fuori dallo Spazio Economico Europeo. I trasferimenti si basano sulle Clausole Contrattuali Standard dei fornitori, sull'EU-US Data Privacy Framework o su garanzie equivalenti.</p>
+    </section>
+
+    <section id="retention">
+      <span class="num">05 / CONSERVAZIONE</span>
+      <h2>Quanto tempo li conservo</h2>
+      <ul>
+        <li><strong>Richieste di contatto:</strong> fino a 24 mesi dall'ultima risposta, poi cancellati, salvo necessità per un reclamo legale.</li>
+        <li><strong>Log tecnici e di sicurezza:</strong> conservati da Cloudflare per i periodi indicati nei suoi termini.</li>
+        <li><strong>Backup:</strong> possono persistere per un periodo limitato secondo le pianificazioni dei fornitori.</li>
+      </ul>
+      <p>Puoi chiedermi di cancellare prima i tuoi dati; verificherò la richiesta e confermerò l'esito.</p>
+    </section>
+
+    <section id="rights">
+      <span class="num">06 / DIRITTI</span>
+      <h2>I tuoi diritti</h2>
+      <p>Fatte salve le leggi applicabili, hai diritto di accedere ai tuoi dati e riceverne copia, rettificarli, cancellarli, limitarne il trattamento, opporti al trattamento basato sul legittimo interesse, riceverli in formato portabile, revocare il consenso ove applicabile e presentare reclamo a un'autorità di controllo.</p>
+      <p>Per esercitare un diritto, scrivi a <a href="mailto:privacy@paolinosound.com">privacy@paolinosound.com</a>. Potrei chiedere informazioni per verificare la richiesta. Risponderò entro un mese.</p>
+      <p>Se sei in Italia, puoi presentare reclamo al <strong>Garante per la protezione dei dati personali</strong>, Piazza Venezia 11, 00187 Roma — <a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">www.garanteprivacy.it</a>.</p>
+    </section>
+
+    <section id="cookies">
+      <span class="num">07 / COOKIE</span>
+      <h2>Cookie</h2>
+      <p>Questo sito non usa cookie di analisi o pubblicitari. Cloudflare può impostare un cookie di sicurezza strettamente necessario (ad esempio <code>__cf_bm</code>). FormSubmit non imposta cookie su questa pagina. Se in futuro introdurrò cookie non essenziali, chiederò il consenso prima di impostarli.</p>
+    </section>
+
+    <section id="contact">
+      <span class="num">08 / CONTATTO</span>
+      <h2>Contatto, sicurezza e modifiche</h2>
+      <p>Uso HTTPS e mi affido alle funzionalità di sicurezza di Cloudflare. Nessun metodo è perfettamente sicuro. Il sito non è rivolto ai minori e non raccolgo consapevolmente dati di minori. Posso aggiornare questa informativa; la versione e la data cambieranno.</p>
+      <div class="card">
+        <span class="tag">Contatto</span>
+        <p><strong>Paolo Calderone</strong><br>Via Conegliano 28, 31053 Pieve di Soligo (TV), Italia<br><a href="mailto:privacy@paolinosound.com">privacy@paolinosound.com</a></p>
+      </div>
+      <p><a href="index.html">← Torna a mix.paolinosound.com</a></p>
+    </section>
+  </main>
+
+  <footer>
+    <span>Paolo Calderone · Informativa privacy v1.0</span>
+    <span><a href="privacy.html">English</a></span>
+  </footer>
+</div>
+</body>
+</html>
