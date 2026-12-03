@@ -5,7 +5,7 @@
 - Player affidabile con iframe diretto `/embed/track/ID` (nessuna API): il retro della
   copertina e del flyer mostrano solo il player, che riempie tutta l'area (inclusa
   l'altezza della scheda). La finestra più grande si apre al clic sulla copertina.
-  `?v=14`.
+  `?v=15`.
 - Flyer: retro con **solo il player Spotify** a tutta la finestra rettangolare
   (senza titolo/artista/credito/stato/link; resta un piccolo pulsante Chiudi),
   rettangolo orizzontale calcolato per restare leggibile; preview delle card senza
@@ -39,7 +39,7 @@ Sessione: overnight-pi. Direttiva: PROMPT.md, SPEC.md, content.json, CHECKLIST.m
 
 - `new-website/` trovata vuota: si parte da zero, nessuna ripresa di lavoro precedente.
 - SHA-256 `my-website/index.html` = `4cb83e63…8302` → corrisponde a content.json. OK.
-- Catalogo: 15 tracce, 15 ID unici, 15 `localArtwork` in `overnight-pi/covers/` (JPEG 640×640). OK.
+- Catalogo: 12 tracce, 12 ID unici, 12 `localArtwork` (15 JPEG disponibili in `assets/covers/`, JPEG 640×640). OK.
 - Foto studio: 3 file presenti in `paolocalderone_00/img/` (6000×4000). Da ottimizzare in `assets/photos/`, originali intatti.
 - Tooling: node v26.8.1, python3 3.15.0, sips disponibili. Browser di test NON disponibile (Orca = runtime agenti, non test browser) → controlli 6–11 della CHECKLIST dichiarati NON ESEGUITI, verifiche statiche.
 - Documentazione Spotify iFrame API consultata (1 fetch, 20 s): `script src=https://open.spotify.com/embed/iframe-api/v1 async` + `window.onSpotifyIframeApiReady(IFrameAPI)` + `IFrameAPI.createController(element, {uri,width,height}, cb)` + `loadEntity/play/pause/destroy` + eventi `ready`, `playback_started`, `playback_update`.
@@ -50,7 +50,7 @@ Sessione: overnight-pi. Direttiva: PROMPT.md, SPEC.md, content.json, CHECKLIST.m
 - `index.html` — struttura completa: header, intro compatta, griglia lavori, servizi, studio (poi rimosso), contatti (FormSubmit identico all'originale), footer, `<dialog>` player, bootstrap API Spotify in `<head>`.
 - `styles.css` — direzione SPEC: carbone/avorio/verde acido, griglia 4/3/2, stati hover/selezione/riproduzione, focus visibile, `prefers-reduced-motion`.
 - `app.js` — rendering catalogo, selezione per ID, player unico (iFrame API + fallback iframe), dialog con focus/Escape, stati onesti.
-- `catalog.json` — 15 tracce da `overnight-pi/catalog.json`, `localArtwork` rimappato in `assets/covers/`.
+- `catalog.json` — 12 tracce da `overnight-pi/catalog.json`, `localArtwork` rimappato in `assets/covers/`.
 - `assets/covers/` — 15 JPEG 640×640 copiati da `overnight-pi/covers/`.
 - `assets/photos/` — 3 foto ottimizzate (1600px, q80) da `paolocalderone_00/img/`, originali intatti (directory poi rimossa).
 - `STATUS.md` — questo file.

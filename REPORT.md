@@ -87,7 +87,7 @@ modulo contatti (endpoint e campi), social, foto, contenuti.
 
 `node new-website/checks.mjs` → **95 PASS, 0 FAIL** (exit 0). Include:
 
-- statici: `node --check` su tutti i file JS; `catalog.json` valido; 15 ID distinti;
+- statici: `node --check` su tutti i file JS; `catalog.json` valido; 12 ID distinti;
   `catalog.js == catalog.json`; 15/15 coerenti con la mappa verificata; HTML senza
   `iframe-api/v1`/`onSpotifyIframeApiReady`, con dialog+overlay+flyer, `?v=3`
   coerente, testi hero/servizi presenti, nessun fatto inventato, form e social

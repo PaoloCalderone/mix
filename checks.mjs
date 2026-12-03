@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* checks.mjs — controllo ripetibile del sito (esegui: node checks.mjs)
  *
- * 1) Controlli statici: sintassi JS, JSON, coerenza dei 15 ID fra
+ * 1) Controlli statici: sintassi JS, JSON, coerenza dei 12 ID fra
  *    catalog.json, catalog.js e la mappa verificata, hero/flip in HTML,
  *    regole griglia e movimento in CSS, form e social invariati.
  * 2) Controlli comportamentali: esegue il VERO app.js contro un fake DOM
@@ -70,7 +70,7 @@ try {
 
 if (catalogJson && catalogJs) {
   const ids = catalogJson.tracks.map((t) => t.id);
-  check('15 ID distinti', ids.length === 15 && new Set(ids).size === 15, `n=${ids.length}`);
+  check('12 ID distinti', ids.length === 12 && new Set(ids).size === 12, `n=${ids.length}`);
   check('catalog.js == catalog.json', JSON.stringify(catalogJs) === JSON.stringify(catalogJson));
 
   const mapPath = path.join(dir, '..', 'overnight-pi', 'spotify-track-map.json');
@@ -99,7 +99,7 @@ const html = read('index.html');
 check('nessuno script iframe-api/v1', !html.includes('iframe-api/v1'));
 check('nessun onSpotifyIframeApiReady', !html.includes('onSpotifyIframeApiReady'));
 check('dialog + overlay + flyer presenti', html.includes('id="player-panel"') && html.includes('id="panel-overlay"') && html.includes('id="flyer"'));
-check('suffisso versione ?v=14 coerente', (html.match(/\?v=14"/g) || []).length >= 3);
+check('suffisso versione ?v=15 coerente', (html.match(/\?v=15"/g) || []).length >= 3);
 check('canvas delle linee di fondo presente', /<canvas class="bg-wave" aria-hidden="true"><\/canvas>/.test(html));
 check('hero: min-height vh + svh con fallback (CSS)', /min-height:\s*calc\(100vh - var\(--header-h\)\)/.test(read('styles.css')) && /min-height:\s*calc\(100svh - var\(--header-h\)\)/.test(read('styles.css')));
 check('hero: CTA «Esplora i brani» → #lavori', html.includes('Esplora i brani') && /href="#lavori"/.test(html));
@@ -477,15 +477,15 @@ loadSite(ctx);
 await settle(doc);
 
 const tracks = win.PAOLO_CATALOG.tracks;
-check('catalog.js carica window.PAOLO_CATALOG (15 tracce)', Array.isArray(tracks) && tracks.length === 15);
+check('catalog.js carica window.PAOLO_CATALOG (12 tracce)', Array.isArray(tracks) && tracks.length === 12);
 
 const grid = doc.querySelector('#works-grid');
 const cards = grid.querySelectorAll('.track');
-check('griglia: 15 schede renderizzate', cards.length === 15, `n=${cards.length}`);
+check('griglia: 12 schede renderizzate', cards.length === 12, `n=${cards.length}`);
 
 const cardById = new Map();
 for (const li of cards) cardById.set(li.dataset.id, li);
-check('ogni scheda ↔ uno dei 15 ID', cardById.size === 15 && [...cardById.keys()].every((id) => tracks.some((t) => t.id === id)));
+check('ogni scheda ↔ uno dei 12 ID', cardById.size === 12 && [...cardById.keys()].every((id) => tracks.some((t) => t.id === id)));
 
 let glowOk = true;
 for (const li of cards) {

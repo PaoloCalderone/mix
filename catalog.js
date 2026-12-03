@@ -4,7 +4,7 @@ window.PAOLO_CATALOG = {
   "playlistUrl": "https://open.spotify.com/playlist/44DcriEfc8xLOe1DLFdzKX",
   "fetchedAt": "2026-11-21T00:57:32.406100+00:00",
   "scope": "Tracks exposed by the public Spotify embed. Full playlist completeness is unverified.",
-  "count": 15,
+  "count": 12,
   "tracks": [
     {
       "id": "6qIFfXYG6l0fGq8jid8vUi",
@@ -80,51 +80,6 @@ window.PAOLO_CATALOG = {
       "artworkSource": "https://open.spotify.com/embed/track/44Rz4EaQrJwPkIPNLm3aZ5",
       "verifiedTitle": "Julie's Ladder",
       "localArtwork": "assets/covers/44Rz4EaQrJwPkIPNLm3aZ5.jpg"
-    },
-    {
-      "id": "4FLpvz6wRQur7ZY69W8VJt",
-      "title": "libellula",
-      "artist": "Muschio",
-      "spotifyUri": "spotify:track:4FLpvz6wRQur7ZY69W8VJt",
-      "spotifyUrl": "https://open.spotify.com/track/4FLpvz6wRQur7ZY69W8VJt",
-      "durationMs": 130872,
-      "explicit": false,
-      "credit": "Mixing",
-      "creditSource": "User identifies this playlist as their mixed works",
-      "artworkUrl": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b2738662496c7b08e6d3f897729c",
-      "artworkSource": "https://open.spotify.com/embed/track/4FLpvz6wRQur7ZY69W8VJt",
-      "verifiedTitle": "libellula",
-      "localArtwork": "assets/covers/4FLpvz6wRQur7ZY69W8VJt.jpg"
-    },
-    {
-      "id": "39wFA7Xcvwjf3JmCMX10c1",
-      "title": "lucciole",
-      "artist": "Muschio",
-      "spotifyUri": "spotify:track:39wFA7Xcvwjf3JmCMX10c1",
-      "spotifyUrl": "https://open.spotify.com/track/39wFA7Xcvwjf3JmCMX10c1",
-      "durationMs": 121840,
-      "explicit": false,
-      "credit": "Mixing",
-      "creditSource": "User identifies this playlist as their mixed works",
-      "artworkUrl": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b2738662496c7b08e6d3f897729c",
-      "artworkSource": "https://open.spotify.com/embed/track/39wFA7Xcvwjf3JmCMX10c1",
-      "verifiedTitle": "lucciole",
-      "localArtwork": "assets/covers/39wFA7Xcvwjf3JmCMX10c1.jpg"
-    },
-    {
-      "id": "06UJFcd8opXolsS75M60p9",
-      "title": "ladyBug",
-      "artist": "Muschio",
-      "spotifyUri": "spotify:track:06UJFcd8opXolsS75M60p9",
-      "spotifyUrl": "https://open.spotify.com/track/06UJFcd8opXolsS75M60p9",
-      "durationMs": 156093,
-      "explicit": false,
-      "credit": "Mixing",
-      "creditSource": "User identifies this playlist as their mixed works",
-      "artworkUrl": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b2738662496c7b08e6d3f897729c",
-      "artworkSource": "https://open.spotify.com/embed/track/06UJFcd8opXolsS75M60p9",
-      "verifiedTitle": "ladyBug",
-      "localArtwork": "assets/covers/06UJFcd8opXolsS75M60p9.jpg"
     },
     {
       "id": "3DgYorLq8zE57WwGJ1z7J1",

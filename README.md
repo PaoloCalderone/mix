@@ -52,7 +52,7 @@ File pubblici: `index.html`, `styles.css`, `app.js`, `catalog.js`, `assets/`, `p
 Il JSON sorgente, lo script di aggiornamento, i report e `checks.mjs` possono restare
 nella copia di lavoro; non sono necessari alla pubblicazione.
 
-Gli URL locali usano il suffisso di versione `?v=14` (coerente su CSS e script) per
+Gli URL locali usano il suffisso di versione `?v=15` (coerente su CSS e script) per
 invalidare la cache: quando pubblichi una nuova versione del sito, incrementalo in modo
 uniforme in `index.html` e fai un ricaricamento completo. Per questa versione è
 importante copiare insieme `index.html`, `styles.css` e `app.js` (il player è ora
@@ -66,7 +66,7 @@ index.html      Pagina unica: header, intro, spotify mix (playlist), lavori, ser
 styles.css      Tema di home (sfondo #0a0a09, font Archivo/Serif/Mono), griglia sempre 3 colonne, glow, flip 3D, reduced motion
 app.js          Rendering catalogo, animazioni (volo/flip), player, accessibilità
 catalog.js      Dati pronti per il browser, incluso per l'apertura file://
-catalog.json    15 tracce (ID, titolo, artista, URI/URL Spotify, copertina locale/remota)
+catalog.json    12 tracce (ID, titolo, artista, URI/URL Spotify, copertina locale/remota)
 sync-catalog.mjs Aggiorna catalog.js dopo una modifica al JSON sorgente
 checks.mjs      Controllo ripetibile completo (node checks.mjs)
 assets/covers/  15 copertine JPEG 640×640 (da overnight-pi/covers)
@@ -154,7 +154,7 @@ cd /Users/paolo/Documents/AI/website/new-website
 node checks.mjs
 ```
 
-Verifica sintassi, coerenza dei 15 ID (catalog.json ↔ catalog.js ↔ mappa verificata),
+Verifica sintassi, coerenza dei 12 ID (catalog.json ↔ catalog.js ↔ mappa verificata),
 struttura hero/flip/servizi, regole griglia e movimento, e il ciclo di vita completo
 (selezione → volo → flip → iframe corretto, chiusura → ritorno e pulizia, varianti,
 chiusura durante l'apertura, ID invalidi, reveal, reduced motion) eseguendo il vero
