@@ -99,17 +99,27 @@ const html = read('index.html');
 check('nessuno script iframe-api/v1', !html.includes('iframe-api/v1'));
 check('nessun onSpotifyIframeApiReady', !html.includes('onSpotifyIframeApiReady'));
 check('dialog + overlay + flyer presenti', html.includes('id="player-panel"') && html.includes('id="panel-overlay"') && html.includes('id="flyer"'));
-check('suffisso versione ?v=19 coerente', (html.match(/\?v=19"/g) || []).length >= 3);
+check('suffisso versione ?v=20 coerente', (html.match(/\?v=20"/g) || []).length >= 3);
 check('canvas delle linee di fondo presente', /<canvas class="bg-wave" aria-hidden="true"><\/canvas>/.test(html));
 check('hero: min-height vh + svh con fallback (CSS)', /min-height:\s*calc\(100vh - var\(--header-h\)\)/.test(read('styles.css')) && /min-height:\s*calc\(100svh - var\(--header-h\)\)/.test(read('styles.css')));
 check('hero: CTA «Esplora i brani» → #lavori', html.includes('Esplora i brani') && /href="#lavori"/.test(html));
 check('servizi: testi e link al modulo', html.includes('il brano non arriva ancora') && html.includes('Manca l\'ultimo passaggio') && html.includes('Hai un\'idea, un provino') && ['Mixing', 'Mastering', 'Produzione Completa'].every((v) => html.includes(`data-service="${v}"`) && html.includes(`<option value="${v}"`)));
 check('nessun fatto inventato nei servizi', !/perfezione|qualità garantita|suono unico|plugin|analogico|Atmos|stem/i.test(html.split('id="servizi"')[1].split('id="contatti"')[0] || ''));
-check('form: Worker Cloudflare e campi', html.includes('action="/api/contatti"') && html.includes('name="Nome"') && html.includes('name="Email"') && html.includes('name="Servizio"') && html.includes('name="Messaggio"') && !/formsubmit/i.test(html));
+check('form: Worker Cloudflare e campi', html.includes('action="/api/contatti"') && read('en.html').includes('action="/api/contatti?lang=en"') && html.includes('name="Nome"') && html.includes('name="Email"') && html.includes('name="Servizio"') && html.includes('name="Messaggio"') && !/formsubmit/i.test(html));
 check('social invariati', html.includes('https://www.instagram.com/paolinosound') && html.includes('https://www.youtube.com/@paolocalderone4685') && html.includes('https://open.spotify.com/playlist/44DcriEfc8xLOe1DLFdzKX'));
 check('nessuna sezione studio né sorgenti immagini', !html.includes('id="studio"') && !html.includes('#studio') && !html.includes('assets/photos/') && !existsSync(path.join(dir, 'assets', 'photos')));
 check('preload dei font di home', html.includes('assets/fonts/archivo-800.woff2') && html.includes('assets/fonts/instrument-serif-italic.woff2'));
 check('h1 con accento serif come home', /<h1[^>]*>Paolo <span class="serif">Calderone<\/span><\/h1>/.test(html));
+
+section('Inglese (en.html)');
+{
+  const en = read('en.html');
+  const pick = (s, re) => [...s.matchAll(re)].map((m) => m[1]).join(' ');
+  check('en.html: stessi id di index.html', pick(en, / id="([^"]+)"/g) === pick(html, / id="([^"]+)"/g));
+  check('en.html: stessi campi e valori del modulo', pick(en, / name="([A-Za-z_]+)"/g) === pick(html, / name="([A-Za-z_]+)"/g) && pick(en, /<option value="([^"]+)"/g) === pick(html, /<option value="([^"]+)"/g));
+  check('en.html: stessa versione delle risorse', pick(en, /\?v=(\d+)/g) === pick(html, /\?v=(\d+)/g));
+  check('en.html: lingua e collegamento all\'italiano', en.includes('<html lang="en">') && en.includes('href="index.html" lang="it"') && html.includes('href="en.html" lang="en"'));
+}
 
 section('Spotify Mix');
 

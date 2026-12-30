@@ -44,7 +44,7 @@ Prova locale completa del modulo: crea `.dev.vars` con `CONTACT_TO=test@example.
 poi `npx wrangler dev`. In locale nessuna email viene spedita. Aprendo `index.html`
 con doppio clic il sito si vede, ma il modulo non può inviare.
 
-Gli URL locali usano il suffisso di versione `?v=19` (coerente su CSS e script) per
+Gli URL locali usano il suffisso di versione `?v=20` (coerente su CSS e script) per
 invalidare la cache: quando pubblichi una nuova versione del sito, incrementalo in modo
 uniforme in `index.html` e fai un ricaricamento completo. Per questa versione è
 importante copiare insieme `index.html`, `styles.css` e `app.js` (il player è ora
@@ -170,3 +170,10 @@ artista e invito all'ascolto. Se cambi questo comportamento, aggiorna anche
 `privacy.it.html` e `privacy.html`.
 La rotazione delle card e le linee di sfondo restano attive anche con
 `prefers-reduced-motion`; il pulsante in basso a destra ferma lo sfondo.
+
+## Lingue
+
+`index.html` è in italiano, `en.html` in inglese (online: `/` e `/en`). Hanno la stessa
+struttura: ogni modifica va fatta in entrambi, e `checks.mjs` segnala le differenze.
+I testi creati da script stanno in `T` (`app.js`), quelli del modulo in `TEXT`
+(`worker/contact.js`).

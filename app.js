@@ -18,6 +18,32 @@
   const rootEl = document.documentElement;
   rootEl.classList.add('js');
 
+  /* ---------- Testi: italiano (index.html) o inglese (en.html) ---------- */
+  const T =
+    rootEl.lang === 'en'
+      ? {
+          catalogError: 'The catalogue is not available. You can listen to the mixes on Spotify, from the links below.',
+          noCover: 'Cover not available',
+          listen: 'Play the track',
+          pressPlay: 'Press Play to listen',
+          badTrack: 'Invalid track: the player cannot be opened.',
+          sending: 'Sending…',
+          notSent: 'Not sent. Check your connection and try again: your text is still here.',
+          playBg: 'Play background animation',
+          pauseBg: 'Pause background animation',
+        }
+      : {
+          catalogError: 'Il catalogo non è disponibile. Puoi ascoltare i mix su Spotify, dai link qui sotto.',
+          noCover: 'Copertina non disponibile',
+          listen: 'Ascolta il brano',
+          pressPlay: 'Premi Play per ascoltare',
+          badTrack: 'Brano non valido: impossibile aprire il player.',
+          sending: 'Invio in corso…',
+          notSent: 'Invio non riuscito: controlla la connessione e riprova. Il testo è ancora qui.',
+          playBg: 'Avvia lo sfondo animato',
+          pauseBg: 'Ferma lo sfondo animato',
+        };
+
   /* ---------- Preferenze di movimento ---------- */
 
   let reducedMotion = false;
@@ -87,7 +113,7 @@
       if (sending) return;
       sending = true;
       submit.setAttribute('aria-disabled', 'true');
-      say('Invio in corso…', false);
+      say(T.sending, false);
       try {
         const res = await fetch(contactForm.action, {
           method: 'POST',
@@ -98,7 +124,7 @@
         say(data.message, !data.ok);
         if (data.ok) contactForm.reset();
       } catch {
-        say('Invio non riuscito: controlla la connessione e riprova. Il testo è ancora qui.', true);
+        say(T.notSent, true);
       }
       sending = false;
       submit.removeAttribute('aria-disabled');
@@ -136,8 +162,7 @@
       console.warn('Catalogo non caricato:', err);
       if (worksError) {
         worksError.hidden = false;
-        worksError.textContent =
-          'Il catalogo non è disponibile. Puoi ascoltare i mix dalla playlist Spotify nei contatti.';
+        worksError.textContent = T.catalogError;
       }
       return null;
     }
@@ -159,7 +184,7 @@
     const fallback = document.createElement('span');
     fallback.className = 'cover-fallback';
     fallback.hidden = true;
-    fallback.innerHTML = NOTE_SVG + '<span>Copertina non disponibile</span>';
+    fallback.innerHTML = NOTE_SVG + '<span>' + T.noCover + '</span>';
 
     img.addEventListener('error', () => {
       if (!img.dataset.retried && spotifyAllowed) {
@@ -189,7 +214,7 @@
     btn.type = 'button';
     btn.className = 'track-card';
     btn.setAttribute('aria-haspopup', 'dialog');
-    btn.setAttribute('aria-label', `${track.title} ${track.artist} Ascolta il brano`);
+    btn.setAttribute('aria-label', `${track.title} ${track.artist} ${T.listen}`);
 
     // Contenitore 3D: la rotazione avviene solo sulle due facce
     const flipper = document.createElement('span');
@@ -214,7 +239,7 @@
     for (const [cls, text] of [
       ['invite-title', track.title],
       ['invite-artist', track.artist],
-      ['invite-cta', 'Ascolta il brano'],
+      ['invite-cta', T.listen],
     ]) {
       const line = document.createElement('span');
       line.className = cls;
@@ -574,10 +599,10 @@
     if (valid) {
       createPlayerIframe(track);
       // L'iframe caricato non prova che l'audio stia suonando: lo diciamo.
-      setBackInfo(track, 'Premi Play per ascoltare');
+      setBackInfo(track, T.pressPlay);
     } else {
       removePlayerIframe();
-      setBackInfo(track, 'Brano non valido: impossibile aprire il player.');
+      setBackInfo(track, T.badTrack);
     }
 
     const finalRect = computeFinalRect();
@@ -941,7 +966,7 @@
     const syncWave = () => {
       if (toggle) {
         toggle.hidden = false;
-        toggle.setAttribute('aria-label', paused ? 'Avvia lo sfondo animato' : 'Ferma lo sfondo animato');
+        toggle.setAttribute('aria-label', paused ? T.playBg : T.pauseBg);
         toggle.innerHTML = paused
           ? '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>'
           : '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>';
