@@ -294,9 +294,7 @@ main,
 /* ---------- Sezioni ---------- */
 
 .section { padding: clamp(56px, 8vw, 112px) 0; }
-.section-alt { background: rgba(18, 18, 17, 0.86); }
-/* le linee di fondo restano visibili ma non attraversano i testi */
-#lavori, #contatti { background: rgba(10, 10, 9, 0.74); }
+.section-alt { background: rgba(18, 18, 17, 0.5); }
 
 .section-head {
   display: flex;

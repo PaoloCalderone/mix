@@ -44,7 +44,7 @@ Prova locale completa del modulo: crea `.dev.vars` con `CONTACT_TO=test@example.
 poi `npx wrangler dev`. In locale nessuna email viene spedita. Aprendo `index.html`
 con doppio clic il sito si vede, ma il modulo non può inviare.
 
-Gli URL locali usano il suffisso di versione `?v=18` (coerente su CSS e script) per
+Gli URL locali usano il suffisso di versione `?v=19` (coerente su CSS e script) per
 invalidare la cache: quando pubblichi una nuova versione del sito, incrementalo in modo
 uniforme in `index.html` e fai un ricaricamento completo. Per questa versione è
 importante copiare insieme `index.html`, `styles.css` e `app.js` (il player è ora
@@ -168,4 +168,5 @@ Il sito non contatta Spotify finché il visitatore non carica la playlist o apre
 brano (`spotifyAllowed` in `app.js`). Prima, il retro delle card mostra titolo,
 artista e invito all'ascolto. Se cambi questo comportamento, aggiorna anche
 `privacy.it.html` e `privacy.html`.
-La rotazione delle card resta attiva anche con `prefers-reduced-motion`.
+La rotazione delle card e le linee di sfondo restano attive anche con
+`prefers-reduced-motion`; il pulsante in basso a destra ferma lo sfondo.

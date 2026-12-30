@@ -21,13 +21,11 @@
   /* ---------- Preferenze di movimento ---------- */
 
   let reducedMotion = false;
-  let syncWave = () => {}; // assegnata dal canvas di sfondo, più sotto
   try {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
     reducedMotion = mq.matches;
     const onMq = (e) => {
       reducedMotion = e.matches;
-      syncWave();
     };
     if (mq.addEventListener) mq.addEventListener('change', onMq);
     else if (mq.addListener) mq.addListener(onMq);
@@ -855,7 +853,10 @@
       const radius = 270;
       const lime = [201, 242, 79];
       const intensities = [0.12, 0.26, 0.07, 0.18];
-      const scrollShift = (window.scrollY / h) * 0.55;
+      // Le linee coprono 1.6 schermate di scorrimento: le pagine più lunghe rallentano,
+      // così lo sfondo arriva fino al footer.
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - h);
+      const scrollShift = (window.scrollY / maxScroll) * Math.min((maxScroll / h) * 0.55, 1.6);
 
       for (let r = 0; r < rows; r++) {
         const pos = linePositions[r] - scrollShift;
@@ -922,29 +923,30 @@
     sizeWave();
 
     const toggle = $('#motion-toggle');
-    let userPaused = null; // null = segue la preferenza di sistema
+    // Scelta voluta: lo sfondo parte animato come su home, anche con «Riduci
+    // movimento». Il pulsante lo ferma.
+    let paused = false;
     let rafId = 0;
     let last = 0;
-    const isPaused = () => (userPaused === null ? reducedMotion : userPaused);
 
     const loop = (now) => {
       rafId = 0;
-      if (isPaused() || document.hidden) return;
+      if (paused || document.hidden) return;
       clock += Math.min((now - last) / 1000, 0.05);
       last = now;
       draw();
       rafId = requestAnimationFrame(loop);
     };
 
-    syncWave = () => {
+    const syncWave = () => {
       if (toggle) {
         toggle.hidden = false;
-        toggle.setAttribute('aria-label', isPaused() ? 'Avvia lo sfondo animato' : 'Ferma lo sfondo animato');
-        toggle.innerHTML = isPaused()
+        toggle.setAttribute('aria-label', paused ? 'Avvia lo sfondo animato' : 'Ferma lo sfondo animato');
+        toggle.innerHTML = paused
           ? '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>'
           : '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>';
       }
-      if (!rafId && !isPaused() && !document.hidden) {
+      if (!rafId && !paused && !document.hidden) {
         last = performance.now();
         rafId = requestAnimationFrame(loop);
       }
@@ -952,7 +954,7 @@
 
     if (toggle) {
       toggle.addEventListener('click', () => {
-        userPaused = !isPaused();
+        paused = !paused;
         syncWave();
       });
     }
