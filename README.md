@@ -10,7 +10,7 @@ Sito statico (HTML + CSS + JavaScript nativi, nessun framework) con:
   «Latest music» di kevingrainger.co.uk (fronte 0 → 180, retro −180 → 0, .6s,
   prospettiva 1000px), che rivela la preview del player sul retro;
 - **servizi** (Mixing, Mastering, Production) con i testi approvati;
-- contatti (FormSubmit) e footer invariati. La sezione studio e le sue immagini
+- contatti (modulo su Cloudflare Worker) e footer. La sezione studio e le sue immagini
   sono state rimosse dal sito e dal repository.
 
 Tema: sfondo e tipografia identici a home.paolinosound.com: fondo `#0a0a09`
@@ -28,31 +28,23 @@ Apri `index.html` con il browser, anche con doppio clic. Il catalogo è caricato
 Spotify richiede comunque una connessione a Internet e può offrire esperienze diverse
 su `file://` e sul dominio HTTPS di produzione.
 
-## Pubblicazione con Caddy
+## Pubblicazione (GitHub + Cloudflare)
 
-È un sito statico: Caddy serve direttamente HTML, CSS, JavaScript e immagini.
-Python, Node e processi applicativi non servono sul server di produzione.
+Un push su `main` di `PaoloCalderone/mix` avvia la build di Cloudflare, che esegue
+`npx wrangler deploy` e pubblica il Worker `mix` su mix.paolinosound.com.
 
-Copia i file pubblici nella directory scelta, ad esempio `/var/www/paolo`, e adatta
-il blocco del dominio nel Caddyfile già usato dal tuo server:
+- `wrangler.jsonc`: configurazione del Worker, dei file statici e dell'invio email.
+- `.assetsignore`: file del repository che non vanno online (report, controlli, Worker).
+- `worker/contact.js`: riceve il modulo su `POST /api/contatti` e lo inoltra per email
+  tramite Cloudflare Email Routing, dal mittente `contact@paolinosound.com`.
+- Il destinatario è nel secret `CONTACT_TO`, fuori dal repository, e deve essere un
+  indirizzo verificato in Email Routing: `npx wrangler secret put CONTACT_TO`.
 
-```caddyfile
-tuodominio.it {
-    root * /var/www/paolo
-    file_server
-}
-```
+Prova locale completa del modulo: crea `.dev.vars` con `CONTACT_TO=test@example.com`,
+poi `npx wrangler dev`. In locale nessuna email viene spedita. Aprendo `index.html`
+con doppio clic il sito si vede, ma il modulo non può inviare.
 
-`tuodominio.it` e il percorso sono esempi da sostituire. Mantieni le altre
-impostazioni esistenti del tuo Caddyfile. Non occorre `reverse_proxy` verso Python.
-La configurazione qui è documentazione: non è stata applicata al tuo server.
-Riferimento: https://caddyserver.com/docs/quick-starts/static-files
-
-File pubblici: `index.html`, `styles.css`, `app.js`, `catalog.js`, `assets/`, `privacy.html`, `privacy.it.html`.
-Il JSON sorgente, lo script di aggiornamento, i report e `checks.mjs` possono restare
-nella copia di lavoro; non sono necessari alla pubblicazione.
-
-Gli URL locali usano il suffisso di versione `?v=15` (coerente su CSS e script) per
+Gli URL locali usano il suffisso di versione `?v=18` (coerente su CSS e script) per
 invalidare la cache: quando pubblichi una nuova versione del sito, incrementalo in modo
 uniforme in `index.html` e fai un ricaricamento completo. Per questa versione è
 importante copiare insieme `index.html`, `styles.css` e `app.js` (il player è ora
@@ -163,9 +155,17 @@ console vanno provati in un browser (vedi REPORT.md).
 
 ## Note
 
-- Le copertine si caricano dal locale; in caso di errore provano l'URL Spotify remoto,
-  poi una superficie neutra. Le immagini sotto la prima schermata sono lazy.
-- Il modulo contatti invia a FormSubmit (stesso endpoint e campi del sito originale);
-  nessun invio automatico.
+- Le copertine si caricano dal locale; in caso di errore mostrano una
+  superficie neutra (l'URL Spotify remoto solo dopo che il visitatore ha attivato Spotify). Le immagini sotto la prima schermata sono lazy.
+- Il modulo contatti invia al Worker del sito, che non salva i messaggi: massimo 5 invii
+  al minuto per IP e campo trappola contro i bot.
 - I testi di intro e servizi sono quelli approvati in `overnight-pi/TESTI-INTRO-SERVIZI.md`;
   nessun fatto inventato (plugin, hardware, risultati garantiti).
+
+## Spotify e privacy
+
+Il sito non contatta Spotify finché il visitatore non carica la playlist o apre un
+brano (`spotifyAllowed` in `app.js`). Prima, il retro delle card mostra titolo,
+artista e invito all'ascolto. Se cambi questo comportamento, aggiorna anche
+`privacy.it.html` e `privacy.html`.
+La rotazione delle card resta attiva anche con `prefers-reduced-motion`.

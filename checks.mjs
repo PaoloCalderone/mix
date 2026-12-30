@@ -99,13 +99,13 @@ const html = read('index.html');
 check('nessuno script iframe-api/v1', !html.includes('iframe-api/v1'));
 check('nessun onSpotifyIframeApiReady', !html.includes('onSpotifyIframeApiReady'));
 check('dialog + overlay + flyer presenti', html.includes('id="player-panel"') && html.includes('id="panel-overlay"') && html.includes('id="flyer"'));
-check('suffisso versione ?v=15 coerente', (html.match(/\?v=15"/g) || []).length >= 3);
+check('suffisso versione ?v=18 coerente', (html.match(/\?v=18"/g) || []).length >= 3);
 check('canvas delle linee di fondo presente', /<canvas class="bg-wave" aria-hidden="true"><\/canvas>/.test(html));
 check('hero: min-height vh + svh con fallback (CSS)', /min-height:\s*calc\(100vh - var\(--header-h\)\)/.test(read('styles.css')) && /min-height:\s*calc\(100svh - var\(--header-h\)\)/.test(read('styles.css')));
 check('hero: CTA «Esplora i brani» → #lavori', html.includes('Esplora i brani') && /href="#lavori"/.test(html));
-check('servizi: testi condensati', html.includes('Costruisce il rapporto fra le tracce') && html.includes('Riguarda il brano nel suo insieme') && html.includes('Mette in relazione l\'idea musicale'));
+check('servizi: testi e link al modulo', html.includes('il brano non arriva ancora') && html.includes('Manca l\'ultimo passaggio') && html.includes('Hai un\'idea, un provino') && ['Mixing', 'Mastering', 'Produzione Completa'].every((v) => html.includes(`data-service="${v}"`) && html.includes(`<option value="${v}"`)));
 check('nessun fatto inventato nei servizi', !/perfezione|qualità garantita|suono unico|plugin|analogico|Atmos|stem/i.test(html.split('id="servizi"')[1].split('id="contatti"')[0] || ''));
-check('form: endpoint e campi invariati', html.includes('https://formsubmit.co/7145fbdca360684588535df351585d7d') && html.includes('name="Nome"') && html.includes('name="Email"') && html.includes('name="Servizio"') && html.includes('name="Messaggio"') && html.includes('_subject'));
+check('form: Worker Cloudflare e campi', html.includes('action="/api/contatti"') && html.includes('name="Nome"') && html.includes('name="Email"') && html.includes('name="Servizio"') && html.includes('name="Messaggio"') && !/formsubmit/i.test(html));
 check('social invariati', html.includes('https://www.instagram.com/paolinosound') && html.includes('https://www.youtube.com/@paolocalderone4685') && html.includes('https://open.spotify.com/playlist/44DcriEfc8xLOe1DLFdzKX'));
 check('nessuna sezione studio né sorgenti immagini', !html.includes('id="studio"') && !html.includes('#studio') && !html.includes('assets/photos/') && !existsSync(path.join(dir, 'assets', 'photos')));
 check('preload dei font di home', html.includes('assets/fonts/archivo-800.woff2') && html.includes('assets/fonts/instrument-serif-italic.woff2'));
@@ -115,7 +115,7 @@ section('Spotify Mix');
 
 check('sezione Spotify Mix presente prima di Lavori', html.includes('id="spotify-mix"') && html.indexOf('id="spotify-mix"') < html.indexOf('id="lavori"'), `lavori@${html.indexOf('id="lavori"')} spotify-mix@${html.indexOf('id="spotify-mix"')}`);
 check('titolo «Spotify Mix»', /<h2 id="spotify-mix-title"[^>]*>Spotify Mix<\/h2>/.test(html));
-check('playlist embedded nell\'iframe', html.includes('https://open.spotify.com/embed/playlist/44DcriEfc8xLOe1DLFdzKX'));
+check('Spotify: nessun iframe nell\'HTML, playlist al clic', !/<iframe/.test(html) && html.includes('id="playlist-load"') && html.includes('https://open.spotify.com/embed/playlist/44DcriEfc8xLOe1DLFdzKX'));
 section('styles.css');
 
 const css = read('styles.css');
@@ -138,10 +138,10 @@ check('scheda quadrata (aspect-ratio) + contain', /\.track-card\s*\{[^}]*aspect-
 check('flyer: backface-visibility + preserve-3d', css.includes('backface-visibility') && css.includes('preserve-3d'));
 check('flyer: il player riempie tutta la finestra (senza altezze fisse)', /\.embed-wrap\s*\{[^}]*flex:\s*1 1 auto[^}]*height:\s*100%/s.test(css) && !/\.embed-wrap\s*\{[^}]*height:\s*352px/s.test(css));
 check('retro flyer: solo player visibile (testi nascosti)', /\.flyer-back \.back-title,[\s\S]*?display:\s*none/s.test(css));
-check('playlist: centrata e scalata per stare tutta (fitSpotifyEmbed)', appSrc.includes('fitSpotifyEmbed') && /margin:\s*0 auto/.test(css));
+check('playlist: centrata, a misura naturale (nessuno zoom JS)', !appSrc.includes('style.zoom') && /margin:\s*0 auto/.test(css));
 check('scheda: retro solo player, nessuna meta', appSrc.includes('back.append(preview)') && !appSrc.includes('track-back-meta'));
-check('flyer: rettangolo orizzontale leggibile', /Math\.max\(240, Math\.round\(width \* 0\.62\)\)/.test(appSrc));
-check('card: player a tutta l\'altezza della scheda', /\.track-preview iframe\s*\{[^}]*width:\s*100% !important[^}]*height:\s*100% !important/s.test(css));
+check('flyer: altezza sulle misure reali del player Spotify', /room >= 352 \? 352 : room >= 232 \? 232 : 152/.test(appSrc));
+check('card: player 352px scalato alla scheda', /\.track-preview iframe\s*\{[^}]*width:\s*352px[^}]*height:\s*352px/s.test(css) && appSrc.includes('side / PREVIEW_SIZE'));
 check('[hidden] !important presente', /hidden\]\s*\{\s*display:\s*none\s*!important/s.test(css));
 check('durate/easing come variabili', css.includes('--dur-flip') && css.includes('--dur-fast') && css.includes('--dur-med'));
 check('reveal gated su html.js-anim', css.includes('html.js-anim .reveal'));
@@ -539,6 +539,13 @@ const close = () => closeBtn.click();
   win.matchMedia = (q) => ({ matches: true, addEventListener: () => {} });
   btn.dispatchEvent({ type: 'pointerenter' });
   await new Promise((r) => setTimeout(r, 250));
+  check('prima di un clic: nessuna richiesta a Spotify', preview.children.length === 0);
+  select(t0.id);
+  await settle(doc);
+  close();
+  await settle(doc);
+  btn.dispatchEvent({ type: 'pointerenter' });
+  await new Promise((r) => setTimeout(r, 250));
   check('hover preciso: preview creata (iframe con ID del brano)', preview.children.filter((c) => c.tagName === 'IFRAME').length === 1 && preview.children.find((c) => c.tagName === 'IFRAME').src === `https://open.spotify.com/embed/track/${t0.id}`, `n=${preview.children.length}`);
 
   // uscita → rimossa
@@ -559,11 +566,11 @@ const close = () => closeBtn.click();
   btn.dispatchEvent({ type: 'pointerenter' });
   await new Promise((r) => setTimeout(r, 250));
   check('puntatore non preciso: nessuna preview creata', preview.children.filter((c) => c.tagName === 'IFRAME').length === 0);
-  // focus tastiera: solo con puntatore preciso
+  // focus tastiera: nessuna preview (l'iframe intrappolerebbe il Tab)
   win.matchMedia = (q) => ({ matches: true, addEventListener: () => {} });
   btn.dispatchEvent({ type: 'focus' });
   await new Promise((r) => setTimeout(r, 250));
-  check('focus tastiera: preview creata', preview.children.filter((c) => c.tagName === 'IFRAME').length === 1);
+  check('focus tastiera: nessuna preview', preview.children.filter((c) => c.tagName === 'IFRAME').length === 0);
   btn.dispatchEvent({ type: 'blur' });
   check('blur: preview rimossa', preview.children.filter((c) => c.tagName === 'IFRAME').length === 0);
 }

@@ -1,6 +1,14 @@
 # STATUS — sito Paolo Calderone
 
-## Stato attuale (30 novembre 2026)
+## Stato attuale (30 dicembre 2026)
+
+- Modulo contatti spostato da FormSubmit (dominio sospeso) a un Worker Cloudflare.
+- Spotify caricato solo dopo un clic; privacy IT/EN versione 1.1.
+- Corretti: footer invisibile, overlay e volo del player, Tab nelle anteprime nascoste,
+  ridimensionamento con player aperto, contrasto e link del modulo.
+- Pausa dello sfondo animato, titoli sotto le copertine, nuovi testi dei servizi. `?v=18`.
+
+## Stato precedente (30 novembre 2026)
 
 - Player affidabile con iframe diretto `/embed/track/ID` (nessuna API): il retro della
   copertina e del flyer mostrano solo il player, che riempie tutta l'area (inclusa

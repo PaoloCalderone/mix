@@ -1,0 +1,11 @@
+.git
+.gitignore
+.assetsignore
+.DS_Store
+.wrangler
+.dev.vars*
+node_modules
+worker
+wrangler.jsonc
+*.md
+*.mjs

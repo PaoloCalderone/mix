@@ -6,9 +6,16 @@
   <title>Paolo Calderone — Audio Engineering &amp; Production</title>
   <meta name="description" content="Paolo Calderone, audio engineer: mixing, mastering e produzione. Esplora la selezione di mix e apri il player di ogni brano su Spotify." />
   <meta name="theme-color" content="#0a0a09" />
+  <link rel="canonical" href="https://mix.paolinosound.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="it_IT" />
+  <meta property="og:url" content="https://mix.paolinosound.com/" />
+  <meta property="og:title" content="Paolo Calderone — Audio Engineering &amp; Production" />
+  <meta property="og:description" content="Mixing, mastering e produzione. Ascolta una selezione di brani mixati." />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="preload" href="assets/fonts/archivo-800.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=15" />
+  <link rel="stylesheet" href="styles.css?v=18" />
 </head>
 <body>
   <canvas class="bg-wave" aria-hidden="true"></canvas>
@@ -46,7 +53,14 @@
           <p class="section-note reveal" style="--reveal-delay: 100ms">Playlist completa · Mixed by Paolino</p>
         </div>
         <div class="spotify-embed reveal" style="--reveal-delay: 160ms">
-          <iframe title="Spotify Mix — Mixed by Paolino" src="https://open.spotify.com/embed/playlist/44DcriEfc8xLOe1DLFdzKX" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+          <div class="playlist-gate" id="playlist-gate">
+            <p class="playlist-gate-title">Tutti i mix, uno dopo l'altro.</p>
+            <p class="playlist-gate-note">Il player è di Spotify: quando lo carichi, Spotify riceve il tuo indirizzo IP e può salvare cookie sul tuo dispositivo. <a href="privacy.it.html#cookies">Dettagli</a></p>
+            <div class="playlist-actions">
+              <button class="btn btn-accent" id="playlist-load" type="button" data-src="https://open.spotify.com/embed/playlist/44DcriEfc8xLOe1DLFdzKX">Carica il player</button>
+              <a class="btn btn-ghost" href="https://open.spotify.com/playlist/44DcriEfc8xLOe1DLFdzKX" target="_blank" rel="noopener">Apri su Spotify</a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -58,6 +72,8 @@
           <p class="section-note reveal" style="--reveal-delay: 100ms">Mix selezionati · scegli un brano</p>
         </div>
         <ul id="works-grid" class="works-grid"></ul>
+        <noscript><p class="works-error">Per vedere il catalogo serve JavaScript. Puoi ascoltare i brani dalla <a href="https://open.spotify.com/playlist/44DcriEfc8xLOe1DLFdzKX">playlist su Spotify</a>.</p></noscript>
+        <p class="grid-note">Quando apri un brano carichi il player di Spotify, che può salvare cookie sul tuo dispositivo. <a href="privacy.it.html#cookies">Dettagli</a></p>
         <p id="works-error" class="works-error" hidden></p>
       </div>
     </section>
@@ -66,41 +82,50 @@
       <div class="container">
         <div class="section-head">
           <h2 id="servizi-title" class="reveal">Servizi</h2>
+          <p class="section-note reveal" style="--reveal-delay: 100ms">Dimmi a che punto è il tuo brano</p>
         </div>
         <div class="services">
           <article class="service reveal" style="--reveal-delay: 40ms">
             <h3>Mixing</h3>
-            <p>Costruisce il rapporto fra le tracce: spazio della voce, dialogo fra basso e batteria, equilibrio di frequenze e dinamica. L'obiettivo è un insieme coerente con la musica e il progetto.</p>
+            <p class="service-hook">Hai registrato tutto, ma il brano non arriva ancora.</p>
+            <p>La voce si perde, il basso copre la cassa, il ritornello non si apre. Nel mix cerco il posto giusto per ogni elemento e lavoro su volumi, spazio, frequenze e dinamica, perché chi ascolta segua la canzone.</p>
+            <a class="service-link" href="#contatti" data-service="Mixing">Parliamo del tuo mix</a>
           </article>
           <article class="service reveal" style="--reveal-delay: 170ms">
             <h3>Mastering</h3>
-            <p>Riguarda il brano nel suo insieme, dopo il mix: distribuzione delle frequenze, dinamica, livello e continuità d'ascolto, anche fra più tracce di un progetto.</p>
+            <p class="service-hook">Il mix ti convince. Manca l'ultimo passaggio.</p>
+            <p>Ascolto il brano nel suo insieme e ne curo timbro, dinamica e livello, pensando a dove verrà ascoltato: in cuffia, in macchina, sulle casse di casa. Se i brani sono più di uno, cerco continuità dal primo all'ultimo.</p>
+            <a class="service-link" href="#contatti" data-service="Mastering">Parliamo del tuo master</a>
           </article>
           <article class="service reveal" style="--reveal-delay: 300ms">
-            <h3>Production</h3>
-            <p>Mette in relazione l'idea musicale con le scelte sonore: struttura, suoni, densità degli strumenti. Il punto di partenza è la musica già presente e ciò che il progetto vuole esprimere.</p>
+            <h3>Produzione</h3>
+            <p class="service-hook">Hai un'idea, un provino, una melodia.</p>
+            <p>Partiamo da quello che c'è già e scegliamo insieme struttura e suoni: cosa aggiungere, cosa togliere, dove lasciare spazio. La direzione la dà la tua musica, io ti aiuto a darle forma.</p>
+            <a class="service-link" href="#contatti" data-service="Produzione Completa">Parliamo del tuo progetto</a>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="contatti" class="section section-alt" aria-labelledby="contatti-title">
+    <section id="contatti" class="section" aria-labelledby="contatti-title">
       <div class="container">
         <div class="section-head">
           <h2 id="contatti-title" class="reveal">Contatti</h2>
           <p class="section-note reveal" style="--reveal-delay: 100ms">Scrivimi per un mix, un master o un progetto.</p>
         </div>
         <div class="contact-layout">
-          <form class="contact-form reveal" action="https://formsubmit.co/7145fbdca360684588535df351585d7d" method="POST">
-            <input type="hidden" name="_subject" value="Nuova richiesta da PaoloCalderone.com" />
-            <input type="hidden" name="_captcha" value="false" />
+          <form class="contact-form reveal" id="contact-form" action="/api/contatti" method="POST">
+            <div class="hp" aria-hidden="true">
+              <label for="f-sito">Lascia vuoto questo campo</label>
+              <input id="f-sito" name="sito_web" type="text" tabindex="-1" autocomplete="off" />
+            </div>
             <div class="field">
               <label for="f-nome">Nome / band</label>
-              <input id="f-nome" name="Nome" type="text" required autocomplete="name" />
+              <input id="f-nome" name="Nome" type="text" required maxlength="120" autocomplete="name" />
             </div>
             <div class="field">
               <label for="f-email">Email</label>
-              <input id="f-email" name="Email" type="email" required autocomplete="email" />
+              <input id="f-email" name="Email" type="email" required maxlength="254" autocomplete="email" />
             </div>
             <div class="field">
               <label for="f-servizio">Servizio</label>
@@ -111,15 +136,16 @@
               </select>
             </div>
             <div class="field">
-              <label for="f-messaggio">Descrizione del progetto</label>
-              <textarea id="f-messaggio" name="Messaggio" rows="5"></textarea>
+              <label for="f-messaggio">Descrizione del progetto <span class="optional">(facoltativa)</span></label>
+              <textarea id="f-messaggio" name="Messaggio" rows="5" maxlength="5000"></textarea>
             </div>
-            <label class="field field--consent" style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:#b1aaa2;">
-              <input id="f-privacy" name="Privacy" type="checkbox" required style="margin-top:4px;" />
-              <span>Ho letto l'<a href="privacy.it.html" target="_blank" rel="noopener">informativa privacy</a> e acconsento al trattamento dei miei dati (nome, email, contenuto del messaggio) per essere ricontattato in merito alla mia richiesta.</span>
+            <label class="consent" for="f-privacy">
+              <input id="f-privacy" name="Privacy" type="checkbox" required />
+              <span>Ho letto l'<a href="privacy.it.html" target="_blank" rel="noopener">informativa privacy</a> e so che nome, email e messaggio saranno usati per rispondere alla mia richiesta.</span>
             </label>
             <button class="btn btn-accent" type="submit">Invia richiesta</button>
-            <p class="small" style="margin-top:8px;color:#8e9199;">I dati inviati vengono elaborati tramite FormSubmit e inoltrati alla mia casella email. Non vengono usati per marketing.</p>
+            <p class="form-status" id="form-status" role="status"></p>
+            <p class="form-note">Il messaggio passa da Cloudflare e arriva alla mia casella email. Non lo uso per marketing.</p>
           </form>
         </div>
       </div>
@@ -156,9 +182,12 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <p class="reveal">&copy; <span id="year">2025</span> Paolo Calderone — Audio engineering &amp; production</p>
-      <p class="reveal" style="font-size:12px;color:#8e9199;margin-top:6px;"><a href="privacy.it.html">Privacy</a> · <a href="privacy.html">EN</a> · <a href="privacy.it.html#cookies">Cookie</a></p>
+      <p class="footer-links reveal"><a href="privacy.it.html">Privacy</a> <a href="privacy.it.html#cookies">Cookie</a> <a href="privacy.html" lang="en" hreflang="en">Privacy (English)</a></p>
     </div>
   </footer>
+
+  <!-- Ferma/riprende le linee di sfondo (WCAG 2.2.2). Mostrato da app.js. -->
+  <button id="motion-toggle" class="motion-toggle" type="button" hidden></button>
 
   <!-- Livello modale del player: overlay + flyer (copertina che vola al centro e si gira).
        Il player è un iframe ufficiale del singolo brano, creato sulla selezione. -->
@@ -170,7 +199,8 @@
         <div class="flyer-face flyer-back" id="flyer-back">
           <div class="back-head">
             <h2 id="back-title" class="back-title"></h2>
-            <button id="panel-close" class="panel-close" type="button" aria-label="Chiudi il player">
+            <button id="panel-close" class="panel-close" type="button">
+              <span>Chiudi</span>
               <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
             </button>
           </div>
@@ -184,8 +214,8 @@
     </div>
   </dialog>
 
-  <!-- ?v=15: suffisso di versione coerente (cache busting) per HTML/CSS/JS. -->
-  <script src="catalog.js?v=15"></script>
-  <script src="app.js?v=15"></script>
+  <!-- ?v=18: suffisso di versione coerente (cache busting) per HTML/CSS/JS. -->
+  <script src="catalog.js?v=18"></script>
+  <script src="app.js?v=18"></script>
 </body>
 </html>

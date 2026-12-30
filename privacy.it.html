@@ -6,10 +6,11 @@
 <title>Informativa privacy — Paolo Calderone (Mix)</title>
 <meta name="description" content="Informativa privacy per mix.paolinosound.com.">
 <meta name="theme-color" content="#0a0a09">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/archivo-800.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=14">
+<link rel="stylesheet" href="styles.css?v=18">
 <style>
-  :root { --bg:#0a0a09; --bg-alt:#121211; --bg-raised:#1a1d1a; --text:#efece3; --text-dim:rgba(239,236,227,.52); --accent:#c9f24f; --accent-ink:#101208; --accent-dim:rgba(201,242,79,.16); --line:rgba(239,236,227,.13); --font:"Archivo","Helvetica Neue",Arial,sans-serif; --font-mono:"IBM Plex Mono",ui-monospace,monospace; --font-serif:"Instrument Serif",Georgia,serif; }
+  :root { --bg:#0a0a09; --bg-alt:#121211; --bg-raised:#1a1d1a; --text:#efece3; --text-dim:rgba(239,236,227,.7); --accent:#c9f24f; --accent-ink:#101208; --accent-dim:rgba(201,242,79,.16); --line:rgba(239,236,227,.13); --font:"Archivo","Helvetica Neue",Arial,sans-serif; --font-mono:"IBM Plex Mono",ui-monospace,monospace; --font-serif:"Instrument Serif",Georgia,serif; }
   html { scroll-behavior:smooth; }
   body { margin:0; background:var(--bg); color:var(--text); font-family:var(--font); font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased; }
   ::selection { background:var(--accent); color:var(--accent-ink); }
@@ -27,7 +28,7 @@
   h1 { font-size:clamp(2.6rem,6vw,4.5rem); line-height:.98; letter-spacing:-.055em; margin:1.1rem 0 1rem; font-weight:800; }
   h1 em { font-family:var(--font-serif); font-style:italic; font-weight:400; }
   .lede { color:var(--text-dim); max-width:62ch; font-size:1.05rem; }
-  .meta { font-family:var(--font-mono); font-size:.72rem; letter-spacing:.08em; color:rgba(239,236,227,.34); margin-top:1.4rem; text-transform:uppercase; }
+  .meta { font-family:var(--font-mono); font-size:.72rem; letter-spacing:.08em; color:rgba(239,236,227,.62); margin-top:1.4rem; text-transform:uppercase; }
   .toc { display:flex; flex-wrap:wrap; gap:.5rem 1.1rem; padding:1.6rem 0; border-bottom:1px solid var(--line); }
   .toc a { font-family:var(--font-mono); font-size:.7rem; letter-spacing:.1em; text-transform:uppercase; color:var(--text-dim); }
   main { padding-bottom:4rem; }
@@ -42,28 +43,34 @@
   li::marker { color:var(--accent); }
   .card { background:var(--bg-alt); border:1px solid var(--line); border-radius:10px; padding:1.1rem 1.3rem; margin:1rem 0; }
   .card strong { color:var(--text); }
-  .tag { font-family:var(--font-mono); font-size:.68rem; letter-spacing:.1em; text-transform:uppercase; color:rgba(239,236,227,.34); display:block; margin-bottom:.3rem; }
+  .tag { font-family:var(--font-mono); font-size:.68rem; letter-spacing:.1em; text-transform:uppercase; color:rgba(239,236,227,.62); display:block; margin-bottom:.3rem; }
   table { width:100%; border-collapse:collapse; margin:1rem 0; font-size:.92rem; }
   th, td { text-align:left; vertical-align:top; padding:.7rem .8rem; border-bottom:1px solid var(--line); }
   th { font-family:var(--font-mono); font-size:.68rem; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); font-weight:500; }
-  footer { border-top:1px solid var(--line); padding:2rem 0 3rem; color:rgba(239,236,227,.34); font-family:var(--font-mono); font-size:.72rem; letter-spacing:.06em; display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap; }
+  footer { border-top:1px solid var(--line); padding:2rem 0 3rem; color:rgba(239,236,227,.62); font-family:var(--font-mono); font-size:.72rem; letter-spacing:.06em; display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap; }
+  .table-wrap { overflow-x:auto; }
+  table { min-width:520px; }
+  .toc a, .lang a, footer a { display:inline-block; padding:.35rem 0; }
+  main:focus { outline:none; }
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Salta al contenuto</a>
 <div class="wrap">
   <header class="top">
     <a class="brand" href="index.html">Paolo Calderone — Privacy</a>
     <nav class="lang" aria-label="Lingua">
-      <a href="privacy.html">EN</a>
-      <a href="privacy.it.html" aria-current="page">IT</a>
+      <a href="privacy.html" hreflang="en" lang="en">EN</a>
+      <a href="privacy.it.html" hreflang="it" lang="it" aria-current="page">IT</a>
     </nav>
   </header>
 
+  <main id="main" tabindex="-1">
   <div class="hero">
     <p class="kicker">Privacy / mix.paolinosound.com</p>
     <h1>Informativa <em>privacy.</em></h1>
-    <p class="lede">Questa informativa spiega come tratto i dati personali che invii tramite il modulo di contatto di questo sito. Il modulo ha una sola finalità: permetterti di chiedermi un mix, un master o un progetto di produzione.</p>
-    <p class="meta">Versione 1.0 · Effettiva dal 1 dicembre 2026</p>
+    <p class="lede">Questa informativa spiega come tratto i dati personali quando visiti questo sito, ascolti i brani o mi scrivi dal modulo di contatto. Il modulo ha una sola finalità: permetterti di chiedermi un mix, un master o un progetto di produzione.</p>
+    <p class="meta">Versione 1.1 · Effettiva dal 30 dicembre 2026</p>
   </div>
 
   <nav class="toc" aria-label="Sezioni">
@@ -77,7 +84,6 @@
     <a href="#contact">08 Contatto</a>
   </nav>
 
-  <main>
     <section id="controller">
       <span class="num">01 / TITOLARE</span>
       <h2>Chi è responsabile</h2>
@@ -105,6 +111,10 @@
       <ul>
         <li>dati tecnici necessari per erogare e proteggere la pagina: indirizzo IP, tipo di browser, pagina richiesta e timestamp, elaborati da Cloudflare.</li>
       </ul>
+      <h3>Quando attivi un player Spotify</h3>
+      <ul>
+        <li>il tuo indirizzo IP, i dati del browser e i cookie, raccolti direttamente da Spotify. Prima che tu scelga «Carica il player» o apra un brano, il sito non contatta Spotify. Io non ricevo questi dati.</li>
+      </ul>
       <p>Non raccolgo dati di pagamento, file audio, categorie particolari di dati personali o iscrizioni a newsletter tramite questo sito. Non acquisto, noleggio o estraggo (scrape) dati di contatto.</p>
     </section>
 
@@ -114,6 +124,7 @@
       <ul>
         <li><strong>Richieste di contatto:</strong> legittimo interesse a risponderti (art. 6.1.f GDPR) oppure misure prese su tua richiesta prima di un contratto (art. 6.1.b).</li>
         <li><strong>Hosting e sicurezza:</strong> legittimo interesse a mantenere il sito disponibile e sicuro (art. 6.1.f).</li>
+        <li><strong>Player Spotify:</strong> il tuo consenso (art. 6.1.a), che dai caricando la playlist o aprendo un brano.</li>
         <li><strong>Adempimenti legali e difesa di diritti:</strong> obbligo legale (art. 6.1.c) o legittimo interesse (art. 6.1.f).</li>
       </ul>
       <p>Il modulo non viene usato per marketing. La casella di controllo nel modulo è una presa visione di questa informativa, non una richiesta di consenso marketing. Se in futuro aggiungerò una newsletter o una lista d'attesa, chiederò un consenso separato e specifico e aggiornerò questa informativa.</p>
@@ -122,18 +133,23 @@
     <section id="recipients">
       <span class="num">04 / DESTINATARI</span>
       <h2>Chi li riceve</h2>
-      <table>
-        <thead><tr><th>Fornitore</th><th>Ruolo</th><th>Ubicazione e garanzie</th></tr></thead>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Tabella dei destinatari"><table>
+        <thead><tr><th scope="col">Fornitore</th><th scope="col">Ruolo</th><th scope="col">Ubicazione e garanzie</th></tr></thead>
         <tbody>
           <tr>
-            <td><strong>FormSubmit</strong></td>
-            <td>Backend del modulo: riceve l'invio, filtra gli abusi e inoltra il messaggio alla mia casella email. Per i dati dell'invio, FormSubmit agisce come mio responsabile del trattamento (processor).</td>
-            <td>Servizio con sede negli USA. Elabora un hash salato dell'IP, user agent, pagina di provenienza e paese approssimativo, secondo i propri termini. Vedi le <a href="https://formsubmit.co/privacy.pdf" target="_blank" rel="noopener">condizioni privacy di FormSubmit</a>. I dati possono essere elaborati negli USA; il trasferimento si basa sulle garanzie del fornitore.</td>
+            <td><strong>Cloudflare, Inc.</strong></td>
+            <td>DNS, hosting, CDN e sicurezza: è il servizio che consegna le pagine al tuo browser e ne elabora i dati tecnici. Riceve anche il modulo di contatto, limita gli invii ripetuti usando l'indirizzo IP e inoltra il messaggio alla mia casella. Agisce come mio responsabile del trattamento.</td>
+            <td>Rete globale nell'ambito del DPA cliente di Cloudflare, delle Clausole Contrattuali Standard e dell'EU-US Data Privacy Framework ove applicabile.</td>
           </tr>
           <tr>
-            <td><strong>Cloudflare, Inc.</strong></td>
-            <td>DNS, hosting statico, CDN e sicurezza</td>
-            <td>Rete globale nell'ambito del DPA cliente di Cloudflare, delle Clausole Contrattuali Standard e dell'EU-US Data Privacy Framework ove applicabile.</td>
+            <td><strong>GitHub</strong> (GitHub, Inc. / GitHub B.V.)</td>
+            <td>Conserva il codice sorgente del sito e la cronologia delle versioni. Non riceve i dati del modulo di contatto e le pagine non ti vengono consegnate da GitHub.</td>
+            <td>USA e Paesi Bassi. Se apri il repository su GitHub, si applica la <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">privacy di GitHub</a>.</td>
+          </tr>
+          <tr>
+            <td><strong>Spotify AB</strong></td>
+            <td>Fornisce i player musicali, solo se li attivi. Tratta i dati come titolare autonomo, per finalità proprie.</td>
+            <td>Regeringsgatan 19, 111 53 Stoccolma, Svezia. Vedi <a href="https://www.spotify.com/it/legal/privacy-policy/" target="_blank" rel="noopener">privacy</a> e <a href="https://www.spotify.com/it/legal/cookies-policy/" target="_blank" rel="noopener">cookie</a> di Spotify.</td>
           </tr>
           <tr>
             <td><strong>Google (Gmail)</strong></td>
@@ -141,17 +157,18 @@
             <td>Un account Gmail consumer. Google può elaborare dati negli USA e globalmente secondo i propri termini e la propria informativa; a un account personale non si applica un DPA separato.</td>
           </tr>
         </tbody>
-      </table>
+      </table></div>
       <p>Posso anche comunicare i dati se richiesto dalla legge, per proteggere diritti o sicurezza, o in relazione a un reclamo legale. Non vendo né affitto dati personali e non li condivido per pubblicità.</p>
-      <p><strong>Trasferimenti extra-UE.</strong> FormSubmit e Google possono elaborare dati negli USA; Cloudflare può elaborare dati fuori dallo Spazio Economico Europeo. I trasferimenti si basano sulle Clausole Contrattuali Standard dei fornitori, sull'EU-US Data Privacy Framework o su garanzie equivalenti.</p>
+      <p><strong>Trasferimenti extra-UE.</strong> Google può elaborare dati negli USA; Cloudflare e Spotify possono elaborare dati fuori dallo Spazio Economico Europeo. I trasferimenti si basano sulle Clausole Contrattuali Standard dei fornitori, sull'EU-US Data Privacy Framework o su garanzie equivalenti.</p>
     </section>
 
     <section id="retention">
       <span class="num">05 / CONSERVAZIONE</span>
       <h2>Quanto tempo li conservo</h2>
       <ul>
-        <li><strong>Richieste di contatto:</strong> fino a 24 mesi dall'ultima risposta, poi cancellati, salvo necessità per un reclamo legale.</li>
+        <li><strong>Richieste di contatto:</strong> fino a 24 mesi dall'ultima risposta, poi cancellati, salvo necessità per un reclamo legale. Il messaggio resta nella mia casella email: il sito non ne salva una copia.</li>
         <li><strong>Log tecnici e di sicurezza:</strong> conservati da Cloudflare per i periodi indicati nei suoi termini.</li>
+        <li><strong>Dati dei player:</strong> conservati da Spotify secondo la sua informativa.</li>
         <li><strong>Backup:</strong> possono persistere per un periodo limitato secondo le pianificazioni dei fornitori.</li>
       </ul>
       <p>Puoi chiedermi di cancellare prima i tuoi dati; verificherò la richiesta e confermerò l'esito.</p>
@@ -168,7 +185,15 @@
     <section id="cookies">
       <span class="num">07 / COOKIE</span>
       <h2>Cookie</h2>
-      <p>Questo sito non usa cookie di analisi o pubblicitari. Cloudflare può impostare un cookie di sicurezza strettamente necessario (ad esempio <code>__cf_bm</code>). FormSubmit non imposta cookie su questa pagina. Se in futuro introdurrò cookie non essenziali, chiederò il consenso prima di impostarli.</p>
+      <p>Questo sito non usa cookie di analisi o pubblicitari propri. Cloudflare può impostare un cookie di sicurezza strettamente necessario, ad esempio <code>__cf_bm</code>, che scade dopo 30 minuti di inattività.</p>
+      <h3>Spotify, solo se lo attivi</h3>
+      <p>Quando carichi la playlist o apri un brano, il player di Spotify può salvare cookie e tecnologie simili. Al 30 dicembre 2026 ho rilevato questi, sul dominio <code>spotify.com</code>:</p>
+      <ul>
+        <li><code>sp_t</code>: durata di un anno;</li>
+        <li><code>sp_landing</code>: durata di un giorno.</li>
+      </ul>
+      <p>Spotify ne decide finalità e durata e può cambiarli: fa fede la sua <a href="https://www.spotify.com/it/legal/cookies-policy/" target="_blank" rel="noopener">informativa sui cookie</a>.</p>
+      <p>La scelta vale solo finché la pagina resta aperta. Per tornare indietro ricarica la pagina ed elimina i cookie di Spotify dalle impostazioni del browser. Puoi consultare tutto il sito senza attivare i player.</p>
     </section>
 
     <section id="contact">
@@ -184,8 +209,8 @@
   </main>
 
   <footer>
-    <span>Paolo Calderone · Informativa privacy v1.0</span>
-    <span><a href="privacy.html">English</a></span>
+    <span>Paolo Calderone · Informativa privacy v1.1</span>
+    <span><a href="privacy.html" hreflang="en" lang="en">English</a></span>
   </footer>
 </div>
 </body>
